@@ -1,0 +1,17 @@
+[
+  { "id": "entranceCeremony", "name": "Entrance ceremony", "month": 4, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "choices": [] },
+  { "id": "midterm1", "name": "1st-term midterm exams", "month": 6, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "final1", "name": "1st-term final exams", "month": 7, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "summerFestival", "name": "Summer festival and fireworks", "month": 8, "stages": ["elementary", "middle", "high"], "kind": "festival", "choices": [
+    { "text": "Go with friends", "effects": { "charm": 3, "stress": -10 } },
+    { "text": "Stay home and study", "effects": { "willpower": 2, "stress": 5 } }
+  ] },
+  { "id": "sportsDay", "name": "Sports day", "month": 9, "stages": ["elementary", "middle", "high"], "kind": "festival", "choices": [] },
+  { "id": "midterm2", "name": "2nd-term midterm exams", "month": 10, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "bunkasai", "name": "Culture festival (bunkasai)", "month": 10, "stages": ["middle", "high"], "kind": "festival", "choices": [] },
+  { "id": "schoolTrip", "name": "School trip", "month": 11, "stages": ["middle", "high"], "kind": "trip", "choices": [] },
+  { "id": "final2", "name": "2nd-term final exams", "month": 12, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "commonTest", "name": "University Entrance Common Test", "month": 1, "stages": ["high"], "kind": "exam", "choices": [] },
+  { "id": "entranceExams", "name": "Entrance exams", "month": 2, "stages": ["elementary", "middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "graduation", "name": "Results and graduation", "month": 3, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "choices": [] }
+]
