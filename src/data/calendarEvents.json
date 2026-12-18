@@ -1,17 +1,43 @@
 [
-  { "id": "entranceCeremony", "name": "Entrance ceremony", "month": 4, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "choices": [] },
+  { "id": "entranceCeremony", "name": "Entrance ceremony", "month": 4, "stages": ["elementary", "middle", "high"], "years": [1], "kind": "ceremony", "effects": { "mood": 1 }, "choices": [] },
+  { "id": "newClass", "name": "New class", "month": 4, "stages": ["middle", "high"], "years": [2, 3], "kind": "ceremony", "choices": [
+    { "text": "Introduce yourself to everyone", "effects": { "charm": 1, "popularity": 5, "stress": 3 } },
+    { "text": "Keep your head down", "effects": { "willpower": 0.5, "popularity": -3 } }
+  ] },
+  { "id": "goldenWeek", "name": "Golden Week", "month": 5, "stages": ["middle", "high"], "kind": "break", "choices": [
+    { "text": "Family trip", "effects": { "social": 1, "stress": -10, "favor": 3 } },
+    { "text": "Study camp at home", "effects": { "math": 0.5, "english": 0.5, "stress": 5 } },
+    { "text": "Sleep in every day", "effects": { "energy": 6, "stress": -12 } }
+  ] },
   { "id": "midterm1", "name": "1st-term midterm exams", "month": 6, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
   { "id": "final1", "name": "1st-term final exams", "month": 7, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
+  { "id": "termTest1", "name": "1st-term test", "month": 7, "stages": ["elementary"], "kind": "exam", "choices": [] },
   { "id": "summerFestival", "name": "Summer festival and fireworks", "month": 8, "stages": ["elementary", "middle", "high"], "kind": "festival", "choices": [
-    { "text": "Go with friends", "effects": { "charm": 3, "stress": -10 } },
-    { "text": "Stay home and study", "effects": { "willpower": 2, "stress": 5 } }
+    { "text": "Go with friends", "effects": { "charm": 1, "popularity": 3, "stress": -10 } },
+    { "text": "Stay home and study", "effects": { "willpower": 1, "stress": 5 } }
   ] },
-  { "id": "sportsDay", "name": "Sports day", "month": 9, "stages": ["elementary", "middle", "high"], "kind": "festival", "choices": [] },
+  { "id": "sportsDay", "name": "Sports day", "month": 9, "stages": ["elementary", "middle", "high"], "kind": "festival", "choices": [
+    { "text": "Run the relay", "effects": { "sports": 1, "stamina": 0.5, "popularity": 3 } },
+    { "text": "Cheer from the stands", "effects": { "charm": 0.5, "stress": -5 } }
+  ] },
   { "id": "midterm2", "name": "2nd-term midterm exams", "month": 10, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
-  { "id": "bunkasai", "name": "Culture festival (bunkasai)", "month": 10, "stages": ["middle", "high"], "kind": "festival", "choices": [] },
-  { "id": "schoolTrip", "name": "School trip", "month": 11, "stages": ["middle", "high"], "kind": "trip", "choices": [] },
+  { "id": "bunkasai", "name": "Culture festival (bunkasai)", "month": 10, "stages": ["middle", "high"], "kind": "festival", "choices": [
+    { "text": "Help run the class café", "effects": { "charm": 1, "etiquette": 0.5, "popularity": 4 } },
+    { "text": "Make the decorations", "effects": { "arts": 1, "creativity": 0.5 } },
+    { "text": "Slip away to study", "effects": { "japanese": 0.5, "popularity": -3 } }
+  ] },
+  { "id": "schoolTrip", "name": "School trip to Kyoto", "month": 11, "stages": ["middle", "high"], "years": [2], "kind": "trip", "effects": { "social": 1.5, "stress": -10, "popularity": 3 }, "choices": [] },
   { "id": "final2", "name": "2nd-term final exams", "month": 12, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
-  { "id": "commonTest", "name": "University Entrance Common Test", "month": 1, "stages": ["high"], "kind": "exam", "choices": [] },
-  { "id": "entranceExams", "name": "Entrance exams", "month": 2, "stages": ["elementary", "middle", "high"], "kind": "exam", "choices": [] },
-  { "id": "graduation", "name": "Results and graduation", "month": 3, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "choices": [] }
+  { "id": "termTest2", "name": "2nd-term test", "month": 12, "stages": ["elementary"], "kind": "exam", "choices": [] },
+  { "id": "newYear", "name": "New Year's shrine visit", "month": 1, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "effects": { "mood": 1, "money": 5000 }, "choices": [] },
+  { "id": "commonTest", "name": "University Entrance Common Test", "month": 1, "stages": ["high"], "years": [3], "kind": "exam", "choices": [] },
+  { "id": "entranceExams", "name": "High school entrance exam", "month": 2, "stages": ["middle"], "years": [3], "kind": "exam", "choices": [] },
+  { "id": "valentine", "name": "Valentine's Day", "month": 2, "stages": ["middle", "high"], "kind": "festival", "choices": [
+    { "text": "Hand out chocolates to friends", "effects": { "charm": 0.5, "popularity": 3, "money": -1000 } },
+    { "text": "Ignore it", "effects": {} }
+  ] },
+  { "id": "final3", "name": "Year-end exams", "month": 3, "stages": ["middle", "high"], "years": [1, 2], "kind": "exam", "choices": [] },
+  { "id": "termTest3", "name": "3rd-term test", "month": 3, "stages": ["elementary"], "kind": "exam", "choices": [] },
+  { "id": "graduation", "name": "Graduation", "month": 3, "stages": ["middle", "high"], "years": [3], "kind": "ceremony", "effects": { "mood": 1 }, "choices": [] },
+  { "id": "elementaryGraduation", "name": "Elementary school graduation", "month": 3, "stages": ["elementary"], "years": [6], "kind": "ceremony", "effects": { "mood": 1 }, "choices": [] }
 ]

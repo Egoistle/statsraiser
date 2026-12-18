@@ -1,0 +1,12 @@
+[
+  {"id": "baseball", "name": "Baseball", "kind": "sports", "stat": "sports", "effects": {"sports": 0.35, "stamina": 0.21}, "minigame": "timing"},
+  {"id": "soccer", "name": "Soccer", "kind": "sports", "stat": "sports", "effects": {"sports": 0.35, "stamina": 0.21}, "minigame": "timing"},
+  {"id": "track", "name": "Track and field", "kind": "sports", "stat": "sports", "effects": {"sports": 0.28, "stamina": 0.35}, "minigame": "timing"},
+  {"id": "kendo", "name": "Kendo", "kind": "sports", "stat": "sports", "effects": {"sports": 0.28, "willpower": 0.14, "etiquette": 0.14}, "minigame": "timing"},
+  {"id": "volleyball", "name": "Volleyball", "kind": "sports", "stat": "sports", "effects": {"sports": 0.35, "charm": 0.14}, "minigame": "timing"},
+  {"id": "brassBand", "name": "Brass band", "kind": "culture", "stat": "arts", "effects": {"arts": 0.35, "willpower": 0.14}, "minigame": "rhythm"},
+  {"id": "art", "name": "Art", "kind": "culture", "stat": "arts", "effects": {"arts": 0.28, "creativity": 0.21}},
+  {"id": "scienceClub", "name": "Science", "kind": "culture", "stat": "science", "effects": {"science": 0.35, "creativity": 0.14}},
+  {"id": "lightMusic", "name": "Light music", "kind": "culture", "stat": "creativity", "effects": {"arts": 0.21, "creativity": 0.28, "charm": 0.07}, "minigame": "rhythm"},
+  {"id": "literature", "name": "Literature", "kind": "culture", "stat": "creativity", "effects": {"japanese": 0.21, "creativity": 0.28}}
+]

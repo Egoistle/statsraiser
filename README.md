@@ -26,17 +26,26 @@ Other commands:
 | Folder | What is in it |
 | --- | --- |
 | `src/game/types.ts` | The data model: `Stats`, `TalentCaps`, `Meters`, `Turn`, `Activity`, `CalendarEvent`, `Character`, `Run`, `Family` (names match the design doc) |
-| `src/game/rules.ts` | Game rules as plain functions (growth rule, early childhood, Passion pick) |
+| `src/game/rules.ts` | Shared rules (growth rule, effects, traits) plus early childhood and the Passion pick |
+| `src/game/calendar.ts` | Where a run is in the school calendar (terms, months, August halves) and moving to the next turn |
+| `src/game/school.ts` | School years: planning a turn, playing it week by week, Energy, Stress, burnout, allowance, juku, clubs, year end |
+| `src/game/exams.ts` | Test scores, class rank and the high school entrance exam |
 | `src/game/stats.ts` | Stat ids, labels and groups |
-| `src/data/*.json` | Balance numbers: activities, early activities, events, names. Edit these to tune the game |
-| `src/components/` | The screens (birth, early years, Passion pick, stats panel) |
+| `src/data/*.json` | Balance numbers: activities, clubs, traits, income classes, events, minigame questions, and `balance.json` for the tuning knobs. Edit these to tune the game |
+| `src/components/` | The screens (birth, early years, Passion pick, planner, events, tests, year end, stats panel) |
+| `src/components/minigames/` | The test and club minigames |
 
 ## What works so far
 
 - Birth screen: pick gender and name, or press Random.
 - Early childhood, ages 0 to 5: pick 2 activities a year, random baby events, early sparks.
 - Passion pick at age 6 from the top three.
-- School years are next.
+- School years: elementary (one turn per term), middle and high school (one turn per month, August split in two).
+  Plan 4 weeks × 3 slots, with Energy, Stress, burnout scars, allowance, juku your parents pay for, clubs,
+  calendar and random events, tests with optional minigames, class rank, the high school entrance exam,
+  and a trait pick every March.
+- The run is saved in your browser, so a refresh doesn't lose it.
+- University applications, careers and the next generation are next.
 
 ## Deploying
 

@@ -1,10 +1,13 @@
 [
-  { "id": "selfStudy", "name": "Self-study", "slots": ["evening"], "energy": 2, "cost": 0, "effects": { "math": 1 }, "stress": 5 },
-  { "id": "juku", "name": "Juku (cram school)", "slots": ["afterSchool", "evening"], "energy": 3, "cost": 30000, "effects": { "math": 2 }, "stress": 8 },
-  { "id": "club", "name": "Club activity (bukatsu)", "slots": ["afterSchool"], "energy": 2, "cost": 3000, "effects": { "sports": 1 }, "stress": -5, "stages": ["middle", "high"] },
-  { "id": "hangOut", "name": "Hang out with a friend", "slots": ["afterSchool", "weekend"], "energy": 1, "cost": 2000, "effects": { "charm": 1 }, "stress": -10 },
-  { "id": "partTimeJob", "name": "Part-time job", "slots": ["weekend"], "energy": 3, "cost": -30000, "effects": { "etiquette": 1 }, "stress": 5, "stages": ["high"] },
-  { "id": "hobby", "name": "Hobby (games, manga, music)", "slots": ["evening", "weekend"], "energy": 1, "cost": 2500, "effects": { "creativity": 1 }, "stress": -12 },
-  { "id": "helpAtHome", "name": "Help at home", "slots": ["weekend"], "energy": 1, "cost": 0, "effects": { "etiquette": 1 }, "stress": -2 },
-  { "id": "rest", "name": "Rest", "slots": ["afterSchool", "evening", "weekend"], "energy": 0, "cost": 0, "effects": { "energy": 2 }, "stress": -15 }
+  { "id": "selfStudy", "name": "Self-study", "slots": ["evening", "weekend"], "energy": 2, "cost": 0, "paidBy": "child", "effects": {}, "subjectGain": 0.3, "stress": 5, "summer": "cram" },
+  { "id": "juku", "name": "Juku (cram school)", "slots": ["afterSchool", "evening"], "energy": 3, "cost": 0, "paidBy": "parents", "effects": {}, "subjectGain": 0.6, "stress": 8, "summer": "cram" },
+  { "id": "club", "name": "Club activity", "slots": ["afterSchool"], "energy": 2, "cost": 0, "paidBy": "parents", "effects": {}, "stress": -5, "stages": ["middle", "high"] },
+  { "id": "hangOut", "name": "Hang out with a friend", "slots": ["afterSchool", "weekend"], "energy": 1, "cost": 800, "paidBy": "child", "effects": { "charm": 0.4, "popularity": 0.5 }, "stress": -10, "summer": "friends" },
+  { "id": "partTimeJob", "name": "Part-time job", "slots": ["weekend"], "energy": 3, "cost": -7500, "paidBy": "child", "effects": { "etiquette": 0.3, "charm": 0.2 }, "stress": 5, "stages": ["high"] },
+  { "id": "hobby", "name": "Hobby (games, manga, music)", "slots": ["evening", "weekend"], "energy": 0, "cost": 300, "paidBy": "child", "effects": { "creativity": 0.3, "energy": 3 }, "stress": -12, "summer": "recharge" },
+  { "id": "reading", "name": "Reading for fun", "slots": ["evening", "weekend"], "energy": 1, "cost": 0, "paidBy": "child", "effects": { "japanese": 0.15, "creativity": 0.15 }, "stress": -6, "summer": "recharge" },
+  { "id": "exercise", "name": "Exercise outside", "slots": ["afterSchool", "weekend"], "energy": 2, "cost": 0, "paidBy": "child", "effects": { "stamina": 0.4, "sports": 0.2 }, "stress": -6 },
+  { "id": "helpAtHome", "name": "Help at home", "slots": ["evening", "weekend"], "energy": 1, "cost": 0, "paidBy": "child", "effects": { "etiquette": 0.3, "favor": 2 }, "stress": -2 },
+  { "id": "counselor", "name": "Talk with the school counselor", "slots": ["afterSchool"], "energy": 1, "cost": 0, "paidBy": "child", "effects": { "willpower": 0.2 }, "stress": -12, "afterBurnout": true },
+  { "id": "rest", "name": "Rest", "slots": ["afterSchool", "evening", "weekend"], "energy": 0, "cost": 0, "paidBy": "child", "effects": { "energy": 6, "stamina": 0.05 }, "stress": -15, "summer": "recharge" }
 ]

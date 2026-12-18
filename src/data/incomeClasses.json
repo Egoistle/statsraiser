@@ -1,0 +1,7 @@
+[
+  { "id": "poor", "name": "Poor", "allowance": { "elementary": 300, "middle": 1000, "high": 2500 }, "agree": 0.3 },
+  { "id": "lowerMiddle", "name": "Lower middle", "allowance": { "elementary": 500, "middle": 2000, "high": 4000 }, "agree": 0.5 },
+  { "id": "middle", "name": "Middle", "allowance": { "elementary": 800, "middle": 2500, "high": 5000 }, "agree": 0.7 },
+  { "id": "upperMiddle", "name": "Upper middle", "allowance": { "elementary": 1200, "middle": 4000, "high": 8000 }, "agree": 0.85 },
+  { "id": "affluent", "name": "Affluent", "allowance": { "elementary": 2000, "middle": 6000, "high": 12000 }, "agree": 0.95 }
+]

@@ -1,10 +1,10 @@
 [
-  { "id": "outside", "name": "Running and playing outside", "effects": { "stamina": 15, "sports": 15 }, "passion": "sports" },
-  { "id": "pictureBooks", "name": "Picture books and bedtime stories", "effects": { "japanese": 20 }, "passion": "japanese" },
-  { "id": "blocks", "name": "Blocks and number games", "effects": { "math": 20 }, "passion": "math" },
-  { "id": "natureWalks", "name": "Nature walks and bug hunting", "effects": { "science": 20 }, "passion": "science" },
-  { "id": "drawingMusic", "name": "Drawing and music", "effects": { "arts": 15, "creativity": 15 }, "passion": "arts" },
-  { "id": "englishSongs", "name": "English songs and cartoons", "effects": { "english": 20 }, "passion": "english" },
-  { "id": "museums", "name": "Museums and history picture books", "effects": { "social": 20 }, "passion": "social" },
-  { "id": "otherKids", "name": "Playing with other kids", "effects": { "charm": 20 }, "passion": "friends" }
+  { "id": "outside", "name": "Running and playing outside", "effects": { "stamina": 1.5, "sports": 1.5 }, "passion": "sports" },
+  { "id": "pictureBooks", "name": "Picture books and bedtime stories", "effects": { "japanese": 2 }, "passion": "japanese" },
+  { "id": "blocks", "name": "Blocks and number games", "effects": { "math": 2 }, "passion": "math" },
+  { "id": "natureWalks", "name": "Nature walks and bug hunting", "effects": { "science": 2 }, "passion": "science" },
+  { "id": "drawingMusic", "name": "Drawing and music", "effects": { "arts": 1.5, "creativity": 1.5 }, "passion": "arts" },
+  { "id": "englishSongs", "name": "English songs and cartoons", "effects": { "english": 2 }, "passion": "english" },
+  { "id": "museums", "name": "Museums and history picture books", "effects": { "social": 2 }, "passion": "social" },
+  { "id": "otherKids", "name": "Playing with other kids", "effects": { "charm": 2 }, "passion": "friends" }
 ]

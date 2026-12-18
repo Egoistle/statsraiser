@@ -1,16 +1,19 @@
-import { STAT_GROUPS, PASSION_LABELS } from '../game/stats'
+import { club, incomeClass, trait } from '../game/data'
+import { allowance } from '../game/school'
+import { STAT_GROUPS, PASSION_LABELS, STAT_MAX } from '../game/stats'
 import type { Run } from '../game/types'
 
 /** Shows the child's stats, caps and meters. */
 export function StatsPanel({ run }: { run: Run }) {
   const { meters } = run
+  const school = run.stage !== 'early'
   return (
     <aside className="panel">
       <h2>
         {run.child.givenName} {run.child.familyName}
       </h2>
       <p className="muted">
-        Age {run.age} · {run.child.gender}
+        Age {run.age} · {run.child.gender} · {incomeClass(run.incomeClass).name} income
         {run.passion && <> · loves {PASSION_LABELS[run.passion]}</>}
         {run.sparkPassion && <> · spark: {PASSION_LABELS[run.sparkPassion]}</>}
       </p>
@@ -21,11 +24,14 @@ export function StatsPanel({ run }: { run: Run }) {
           <table>
             <tbody>
               {group.stats.map(({ id, label }) => (
-                <tr key={id}>
+                <tr key={id} title={`Talent cap ${run.caps[id]}`}>
                   <td>{label}</td>
-                  <td className="num">{run.stats[id]}</td>
+                  <td className="num">
+                    {Math.floor(run.stats[id])}
+                    <span className="cap">/{run.caps[id]}</span>
+                  </td>
                   <td className="bar">
-                    <meter min={0} max={999} value={run.stats[id]} />
+                    <meter min={0} max={STAT_MAX} value={run.stats[id]} />
                   </td>
                 </tr>
               ))}
@@ -37,13 +43,73 @@ export function StatsPanel({ run }: { run: Run }) {
       <h3>Meters</h3>
       <table>
         <tbody>
-          <tr><td>Energy</td><td className="num">{meters.energy}</td></tr>
-          <tr><td>Stress</td><td className="num">{meters.stress}</td></tr>
-          <tr><td>Mood</td><td className="num">{meters.mood}</td></tr>
-          <tr><td>Money</td><td className="num">¥{meters.money.toLocaleString()}</td></tr>
-          <tr><td>Popularity</td><td className="num">{meters.popularity}</td></tr>
+          <tr>
+            <td>Energy</td>
+            <td className="num">{meters.energy} / 20</td>
+          </tr>
+          <tr className={meters.stress > 70 ? 'warn' : ''}>
+            <td>Stress</td>
+            <td className="num">{Math.round(meters.stress)}</td>
+          </tr>
+          <tr>
+            <td>Mood</td>
+            <td className="num">{meters.mood > 0 ? `+${meters.mood}` : meters.mood}</td>
+          </tr>
+          <tr>
+            <td>Money</td>
+            <td className="num">¥{meters.money.toLocaleString()}</td>
+          </tr>
+          {school && (
+            <tr>
+              <td>Allowance</td>
+              <td className="num">¥{allowance(run).toLocaleString()}/mo</td>
+            </tr>
+          )}
+          <tr>
+            <td>Popularity</td>
+            <td className="num">{Math.round(meters.popularity)}</td>
+          </tr>
+          <tr>
+            <td>Parent favor</td>
+            <td className="num">{Math.round(run.parentFavor)}</td>
+          </tr>
         </tbody>
       </table>
+
+      {(run.club || run.parentPaid.includes('juku')) && (
+        <p className="muted">
+          {run.club && <>Club: {club(run.club).name}. </>}
+          {run.parentPaid.includes('juku') && <>Goes to juku.</>}
+        </p>
+      )}
+      {run.traits.length > 0 && (
+        <>
+          <h3>Traits</h3>
+          <ul className="traits">
+            {run.traits.map((id) => (
+              <li key={id} title={trait(id).description}>
+                {trait(id).name}: <span className="muted">{trait(id).description}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {run.scars.length > 0 && (
+        <>
+          <h3>Burnout scars</h3>
+          <ul className="traits">
+            {run.scars.map((s) => {
+              const t = trait(s.id)
+              return (
+                <li key={s.id}>
+                  {t.name}
+                  {s.eased && ' (easing)'}: <span className="muted">{s.eased ? t.easedDescription : t.description}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
     </aside>
   )
 }

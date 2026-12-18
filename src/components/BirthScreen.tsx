@@ -3,7 +3,7 @@ import { randomChild } from '../game/rules'
 import type { ChildProfile, Gender } from '../game/types'
 
 /** Pick the child's gender and given name, or roll them with Random. */
-export function BirthScreen({ familyName, onStart }: { familyName: string; onStart: (c: ChildProfile) => void }) {
+export function BirthScreen({ familyName, incomeName, onStart }: { familyName: string; incomeName: string; onStart: (c: ChildProfile) => void }) {
   const [gender, setGender] = useState<Gender>('girl')
   const [givenName, setGivenName] = useState('')
 
@@ -16,7 +16,9 @@ export function BirthScreen({ familyName, onStart }: { familyName: string; onSta
   return (
     <main className="card">
       <h1>A child is born</h1>
-      <p>Welcome to the {familyName} family.</p>
+      <p>
+        Welcome to the {familyName} family. Household income: {incomeName.toLowerCase()}.
+      </p>
       <div className="row">
         <label>
           <input type="radio" checked={gender === 'girl'} onChange={() => setGender('girl')} /> Girl
