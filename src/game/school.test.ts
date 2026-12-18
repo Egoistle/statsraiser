@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { advanceCalendar } from './calendar'
 import { examDifficulty, finishExam } from './exams'
 import { choosePassion, newRun, playEarlyYear, type Rng } from './rules'
-import { allowance, burnout, chooseEvent, finishClubEvent, finishYearEnd, joinClub, playTurn, askParents } from './school'
+import { allowance, burnout, chooseEvent, finishClubEvent, finishReport, finishYearEnd, joinClub, playTurn, askParents, previewTurn, upcomingEvents } from './school'
 import { makeStats } from './stats'
 import type { Run, WeekPlan } from './types'
 
@@ -31,6 +31,7 @@ function clearPending(run: Run, rng: Rng): Run {
     if (step.kind === 'event') run = chooseEvent(run, 0)
     else if (step.kind === 'exam') run = finishExam(run, {}, rng)
     else if (step.kind === 'clubEvent') run = finishClubEvent(run, 0, rng)
+    else if (step.kind === 'report') run = finishReport(run)
     else run = finishYearEnd(run, step.traitOptions[0] ?? null)
   }
   return run
@@ -83,6 +84,9 @@ describe('energy and stress', () => {
     const grind: WeekPlan = { afterSchool: 'exercise', evening: 'selfStudy:math', weekend: 'selfStudy:japanese' }
     const after = playTurn(run, [grind, grind, grind, grind], always(0.99))
     expect(after.log.some((l) => l.includes('too tired'))).toBe(true)
+    const report = after.pending[0]
+    expect(report.kind === 'report' && report.warnings.some((w) => w.includes('Too tired'))).toBe(true)
+    expect(previewTurn(run, [grind, grind, grind, grind]).warnings.length).toBeGreaterThan(0)
   })
   it('burns out at 100 Stress: next turn lost, and a scar can form', () => {
     let run = schoolRun()
@@ -109,6 +113,21 @@ describe('money and parents', () => {
     run = askParents(run, 'juku', always(0.99))
     expect(run.parentPaid).not.toContain('juku')
     expect(askParents(run, 'juku', always(0.01))).toBe(run)
+  })
+})
+
+describe('planner helpers', () => {
+  it('previews a plan and lists upcoming exams', () => {
+    const run = schoolRun()
+    const preview = previewTurn(run, [balanced, balanced, balanced, balanced])
+    expect(preview.changes.some((c) => c.startsWith('Math +'))).toBe(true)
+    const coming = upcomingEvents(run, 3)
+    expect(coming[0].events.some((e) => e.kind === 'exam')).toBe(true)
+  })
+  it('gives class notes after a school turn', () => {
+    const after = playTurn(schoolRun(), [balanced, balanced, balanced, balanced], seeded(3))
+    const report = after.pending[0]
+    expect(report.kind === 'report' && report.notes.length).toBeGreaterThanOrEqual(2)
   })
 })
 

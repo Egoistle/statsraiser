@@ -14,7 +14,9 @@ import {
   weeksInTurn,
 } from './calendar'
 import { ACTIVITIES, BALANCE, CALENDAR_EVENTS, RANDOM_EVENTS, TRAITS, activity, club, incomeClass } from './data'
+import { describeChanges, describeEffects } from './changes'
 import { makeExam, yearAverage } from './exams'
+import minigameData from '../data/minigames.json'
 import {
   applyEffects,
   clamp,
@@ -26,7 +28,7 @@ import {
   type Rng,
 } from './rules'
 import { PASSION_LABELS, PASSION_STATS, STAT_IDS, statLabel, subjectsFor } from './stats'
-import type { Activity, Effects, Pending, Run, SlotId, Stage, StatId, WeekPlan } from './types'
+import type { Activity, CalendarEvent, Effects, Pending, Run, SlotId, Stage, StatId, WeekPlan } from './types'
 
 export const SLOT_IDS: SlotId[] = ['afterSchool', 'evening', 'weekend']
 
@@ -306,6 +308,12 @@ interface TurnTally {
   loved: boolean
   recharge: boolean
   burnedOut: boolean
+  /** Study slots per subject, for the class notes. */
+  studied: Partial<Record<StatId, number>>
+}
+
+function newTally(): TurnTally {
+  return { tired: 0, skipped: 0, studySlots: 0, loved: false, recharge: false, burnedOut: false, studied: {} }
 }
 
 /** Play one slot. */
@@ -356,6 +364,8 @@ function playSlot(run: Run, value: string | null, tally: TurnTally, forceRest: b
 
   next = applyEffects(next, effects, mult)
   if (isStudy) tally.studySlots += 1
+  const studiedSubject = subject ?? (a.id === 'reading' ? 'japanese' : undefined)
+  if (studiedSubject) tally.studied[studiedSubject] = (tally.studied[studiedSubject] ?? 0) + 1
 
   // Weekly club events: 15% per club slot, no minigame.
   if (a.id === 'club' && run.club && rng() < BALANCE.club.weeklyChance) {
@@ -371,7 +381,9 @@ function fireEvent(run: Run, title: string, text: string, effects: Effects | und
     return { ...run, pending: [...run.pending, { kind: 'event', title, text, choices }] }
   }
   const next = effects ? applyEffects(run, effects) : run
-  return { ...next, log: [...next.log, text ? `${title}: ${text}` : `${title}.`] }
+  const changes = describeChanges(run, next)
+  const suffix = changes.length ? ` (${changes.join(', ')})` : ''
+  return { ...next, log: [...next.log, (text ? `${title}: ${text}` : `${title}.`) + suffix] }
 }
 
 /** Queue the steps that follow a turn: fixed calendar events, club contests, a random event, tests, year end. */
@@ -431,21 +443,9 @@ function turnSummary(before: Run, after: Run, tally: TurnTally): string {
   return `${turnLabel(before)}: ${changes.join(', ') || 'no stat changes'}.${extras.length ? ` (${extras.join('; ')})` : ''}`
 }
 
-/**
- * Play a whole turn: pay the allowance, play each week (Energy refill, school,
- * the three slots, burnout check), apply the end-of-turn drift, queue the
- * follow-up steps, and move the calendar on.
- */
-export function playTurn(run: Run, weeks: WeekPlan[], rng: Rng): Run {
-  if (run.pending.length > 0) throw new Error('Finish the waiting steps first')
-  const lost = run.lostTurn
-  const plan = lost ? Array.from({ length: weeksInTurn(run) }, emptyWeek) : weeks
-  const tally: TurnTally = { tired: 0, skipped: 0, studySlots: 0, loved: false, recharge: false, burnedOut: false }
-  const before = run
-
-  let next: Run = { ...run, log: [...run.log] }
-  next = applyEffects(next, { money: Math.round(allowance(run) * allowanceMonths(run)) })
-
+/** Play the planned weeks: Energy refill, school, the three slots, recovery arcs and the burnout check. */
+function playWeeks(run: Run, plan: WeekPlan[], tally: TurnTally, lost: boolean, rng: Rng): Run {
+  let next = run
   for (let r = 0; r < weekRepeats(run); r++) {
     for (const week of plan) {
       next = applyEffects(next, { energy: weeklyRefill(next) })
@@ -469,13 +469,74 @@ export function playTurn(run: Run, weeks: WeekPlan[], rng: Rng): Run {
       }
     }
   }
+  return next
+}
+
+function tallyWarnings(tally: TurnTally): string[] {
+  const out: string[] = []
+  if (tally.tired) out.push(`Too tired ${tally.tired} time${tally.tired > 1 ? 's' : ''}: those slots became Rest and added Stress.`)
+  if (tally.skipped) out.push(`Skipped ${tally.skipped} study slot${tally.skipped > 1 ? 's' : ''} (Rebellious streak).`)
+  if (tally.burnedOut) out.push('Burnout! Stress hit 100.')
+  return out
+}
+
+/**
+ * Expected result of a plan, shown under the planner before playing: the
+ * allowance and the planned weeks, with no random events, luck or calendar events.
+ */
+export function previewTurn(run: Run, weeks: WeekPlan[]): { changes: string[]; warnings: string[] } {
+  const lucky: Rng = () => 0.999
+  const tally = newTally()
+  let next = applyEffects(run, { money: Math.round(allowance(run) * allowanceMonths(run)) })
+  next = playWeeks(next, weeks, tally, false, lucky)
+  return { changes: describeChanges(run, next), warnings: tallyWarnings(tally) }
+}
+
+/** Facts picked up in class: a kanji and a piece of history, plus more for each Japanese or Social studies slot. */
+function classNotes(run: Run, tally: TurnTally, rng: Rng): string[] {
+  const notes: string[] = []
+  const school = isSummer(run) ? 0 : 1
+  const kanji = Math.min(3, school + (tally.studied.japanese ?? 0) / (2 * weekRepeats(run)))
+  const history = Math.min(3, school + (tally.studied.social ?? 0) / (2 * weekRepeats(run)))
+  for (const k of pickSome(minigameData.kanji, Math.floor(kanji), rng)) notes.push(`${k.kanji} (${k.reading}) means "${k.meaning}".`)
+  for (const e of pickSome(minigameData.timeline, Math.floor(history), rng)) {
+    const year = Math.floor(e.year)
+    notes.push(`${e.event}: ${year < 0 ? `around ${-year} BC` : year}.`)
+  }
+  return notes
+}
+
+/**
+ * Play a whole turn: pay the allowance, play each week, apply the
+ * end-of-turn drift, queue a report and the follow-up steps, and move the calendar on.
+ */
+export function playTurn(run: Run, weeks: WeekPlan[], rng: Rng): Run {
+  if (run.pending.length > 0) throw new Error('Finish the waiting steps first')
+  const lost = run.lostTurn
+  const plan = lost ? Array.from({ length: weeksInTurn(run) }, emptyWeek) : weeks
+  const tally = newTally()
+  const before = run
+
+  let next: Run = { ...run, log: [...run.log] }
+  next = applyEffects(next, { money: Math.round(allowance(run) * allowanceMonths(run)) })
+  next = playWeeks(next, plan, tally, lost, rng)
 
   next.log.push(lost ? `${turnLabel(run)}: ${run.child.givenName} spends the month resting.` : turnSummary(before, next, tally))
+  const logStart = next.log.length
   next = endOfTurnDrift(next, tally, rng)
+  const extra = next.log.slice(logStart)
 
   next.turns = [...next.turns, { stage: run.stage, year: run.year, month: run.month, half: run.half, weeks: plan }]
   next.asked = []
   next.lostTurn = tally.burnedOut
+  const report: Pending = {
+    kind: 'report',
+    title: turnLabel(run),
+    changes: describeChanges(before, next),
+    notes: lost ? [] : classNotes(run, tally, rng),
+    warnings: [...tallyWarnings(tally), ...extra],
+  }
+  next = { ...next, pending: [report] }
   next = queueAfterTurn(next, rng)
 
   // 3rd years retire from their club after the summer tournament.
@@ -484,6 +545,48 @@ export function playTurn(run: Run, weeks: WeekPlan[], rng: Rng): Run {
     next.log.push(`${run.child.givenName} retires from the club to focus on entrance exams.`)
   }
   return advanceCalendar(next)
+}
+
+/** Close the turn report. */
+export function finishReport(run: Run): Run {
+  if (run.pending[0]?.kind !== 'report') throw new Error('No report waiting')
+  return { ...run, pending: run.pending.slice(1) }
+}
+
+/** Fixed events coming up in the next few turns, for the calendar box in the planner. */
+export function upcomingEvents(run: Run, turns = 4): { label: string; events: CalendarEvent[] }[] {
+  const out: { label: string; events: CalendarEvent[] }[] = []
+  let cursor = run
+  for (let i = 0; i < turns && cursor.stage !== 'graduated'; i++) {
+    const months = monthsOfTurn(cursor)
+    const events = CALENDAR_EVENTS.filter(
+      (e) =>
+        months.includes(e.month) &&
+        e.stages.includes(cursor.stage) &&
+        (!e.years || e.years.includes(cursor.year)) &&
+        !(cursor.half === 1 && e.month === 8),
+    )
+    out.push({ label: i === 0 ? `This turn (${turnLabel(cursor)})` : turnLabel(cursor), events })
+    cursor = advanceCalendar(cursor)
+  }
+  return out
+}
+
+/** One line on what an activity does, for the activity guide under the planner. */
+export function activitySummary(run: Run, a: Activity): string {
+  const parts: string[] = []
+  if (a.subjectGain) parts.push(`+${a.subjectGain} to the subject you pick`)
+  const effects: Effects = { ...a.effects }
+  if (a.id === 'club' && run.club) Object.assign(effects, club(run.club).effects)
+  parts.push(...describeEffects(effects))
+  if (a.stress) parts.push(`Stress ${a.stress > 0 ? '+' : '−'}${Math.abs(a.stress)}`)
+  const cost = energyCost(run, a)
+  if (cost) parts.push(`costs ${cost} Energy`)
+  const yen = childCost(run, a)
+  if (yen > 0) parts.push(`costs ¥${yen.toLocaleString()}`)
+  if (yen < 0) parts.push(`earns ¥${(-yen).toLocaleString()}`)
+  if (a.paidBy === 'parents') parts.push('parents pay')
+  return parts.join(', ')
 }
 
 /** Popularity, Mood, Passion breakthroughs, summer memories and the calm recovery arc. */
@@ -534,8 +637,10 @@ export function chooseEvent(run: Run, index: number): Run {
   const step = run.pending[0]
   if (!step || step.kind !== 'event') throw new Error('No event waiting')
   const choice = step.choices[index]
-  const next = applyEffects({ ...run, pending: run.pending.slice(1) }, choice.effects)
-  return { ...next, log: [...next.log, `${step.title}: ${choice.text}.`] }
+  const before = { ...run, pending: run.pending.slice(1) }
+  const next = applyEffects(before, choice.effects)
+  const changes = describeChanges(before, next)
+  return { ...next, log: [...next.log, `${step.title}: ${choice.text}.${changes.length ? ` (${changes.join(', ')})` : ''}`] }
 }
 
 /** Report card text and the parents' reaction for a school year. */

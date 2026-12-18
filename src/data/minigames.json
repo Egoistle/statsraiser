@@ -1,90 +1,636 @@
 {
-  "kanji": [
-    { "kanji": "山", "meaning": "mountain", "reading": "yama" },
-    { "kanji": "川", "meaning": "river", "reading": "kawa" },
-    { "kanji": "木", "meaning": "tree", "reading": "ki" },
-    { "kanji": "火", "meaning": "fire", "reading": "hi" },
-    { "kanji": "水", "meaning": "water", "reading": "mizu" },
-    { "kanji": "日", "meaning": "sun, day", "reading": "hi" },
-    { "kanji": "月", "meaning": "moon, month", "reading": "tsuki" },
-    { "kanji": "人", "meaning": "person", "reading": "hito" },
-    { "kanji": "口", "meaning": "mouth", "reading": "kuchi" },
-    { "kanji": "目", "meaning": "eye", "reading": "me" },
-    { "kanji": "手", "meaning": "hand", "reading": "te" },
-    { "kanji": "空", "meaning": "sky", "reading": "sora" },
-    { "kanji": "雨", "meaning": "rain", "reading": "ame" },
-    { "kanji": "花", "meaning": "flower", "reading": "hana" },
-    { "kanji": "学", "meaning": "study", "reading": "manabu" },
-    { "kanji": "校", "meaning": "school", "reading": "kō" },
-    { "kanji": "先", "meaning": "ahead, previous", "reading": "saki" },
-    { "kanji": "生", "meaning": "life, birth", "reading": "sei" },
-    { "kanji": "車", "meaning": "car", "reading": "kuruma" },
-    { "kanji": "電", "meaning": "electricity", "reading": "den" },
-    { "kanji": "語", "meaning": "language", "reading": "go" },
-    { "kanji": "海", "meaning": "sea", "reading": "umi" },
-    { "kanji": "道", "meaning": "road, way", "reading": "michi" },
-    { "kanji": "春", "meaning": "spring", "reading": "haru" }
-  ],
-  "words": [
-    { "en": "dog", "ja": "inu (いぬ)" },
-    { "en": "cat", "ja": "neko (ねこ)" },
-    { "en": "book", "ja": "hon (ほん)" },
-    { "en": "school", "ja": "gakkō (がっこう)" },
-    { "en": "friend", "ja": "tomodachi (ともだち)" },
-    { "en": "teacher", "ja": "sensei (せんせい)" },
-    { "en": "water", "ja": "mizu (みず)" },
-    { "en": "morning", "ja": "asa (あさ)" },
-    { "en": "night", "ja": "yoru (よる)" },
-    { "en": "train", "ja": "densha (でんしゃ)" },
-    { "en": "flower", "ja": "hana (はな)" },
-    { "en": "rain", "ja": "ame (あめ)" },
-    { "en": "summer", "ja": "natsu (なつ)" },
-    { "en": "winter", "ja": "fuyu (ふゆ)" },
-    { "en": "red", "ja": "akai (あかい)" },
-    { "en": "big", "ja": "ōkii (おおきい)" },
-    { "en": "small", "ja": "chiisai (ちいさい)" },
-    { "en": "to eat", "ja": "taberu (たべる)" },
-    { "en": "to run", "ja": "hashiru (はしる)" },
-    { "en": "to read", "ja": "yomu (よむ)" },
-    { "en": "family", "ja": "kazoku (かぞく)" },
-    { "en": "sea", "ja": "umi (うみ)" }
-  ],
-  "lab": [
-    { "item": "Frog", "group": "Animal" },
-    { "item": "Salmon", "group": "Animal" },
-    { "item": "Beetle", "group": "Animal" },
-    { "item": "Crow", "group": "Animal" },
-    { "item": "Jellyfish", "group": "Animal" },
-    { "item": "Bamboo", "group": "Plant" },
-    { "item": "Moss", "group": "Plant" },
-    { "item": "Cherry tree", "group": "Plant" },
-    { "item": "Rice", "group": "Plant" },
-    { "item": "Fern", "group": "Plant" },
-    { "item": "Quartz", "group": "Mineral" },
-    { "item": "Salt", "group": "Mineral" },
-    { "item": "Granite", "group": "Mineral" },
-    { "item": "Iron ore", "group": "Mineral" },
-    { "item": "Diamond", "group": "Mineral" },
-    { "item": "Mushroom", "group": "Fungus" },
-    { "item": "Yeast", "group": "Fungus" },
-    { "item": "Mold", "group": "Fungus" }
-  ],
-  "timeline": [
-    { "event": "Jōmon pottery is made", "year": -10000 },
-    { "event": "Rice farming spreads (Yayoi period)", "year": -300 },
-    { "event": "Capital moves to Nara", "year": 710 },
-    { "event": "Capital moves to Heian-kyō (Kyoto)", "year": 794 },
-    { "event": "The Tale of Genji is written", "year": 1008 },
-    { "event": "Kamakura shogunate begins", "year": 1185 },
-    { "event": "Mongol invasions are turned back", "year": 1274 },
-    { "event": "Muromachi shogunate begins", "year": 1336 },
-    { "event": "Battle of Sekigahara", "year": 1600 },
-    { "event": "Edo shogunate begins", "year": 1603 },
-    { "event": "Commodore Perry's black ships arrive", "year": 1853 },
-    { "event": "Meiji Restoration", "year": 1868 },
-    { "event": "Great Kantō earthquake", "year": 1923 },
-    { "event": "Tokyo hosts its first Olympics", "year": 1964.5 },
-    { "event": "Shinkansen bullet train opens", "year": 1964 },
-    { "event": "Heisei era begins", "year": 1989 }
-  ]
+ "kanji": [
+  {
+   "kanji": "山",
+   "meaning": "mountain",
+   "reading": "yama"
+  },
+  {
+   "kanji": "川",
+   "meaning": "river",
+   "reading": "kawa"
+  },
+  {
+   "kanji": "木",
+   "meaning": "tree",
+   "reading": "ki"
+  },
+  {
+   "kanji": "火",
+   "meaning": "fire",
+   "reading": "hi"
+  },
+  {
+   "kanji": "水",
+   "meaning": "water",
+   "reading": "mizu"
+  },
+  {
+   "kanji": "日",
+   "meaning": "sun, day",
+   "reading": "hi"
+  },
+  {
+   "kanji": "月",
+   "meaning": "moon, month",
+   "reading": "tsuki"
+  },
+  {
+   "kanji": "人",
+   "meaning": "person",
+   "reading": "hito"
+  },
+  {
+   "kanji": "口",
+   "meaning": "mouth",
+   "reading": "kuchi"
+  },
+  {
+   "kanji": "目",
+   "meaning": "eye",
+   "reading": "me"
+  },
+  {
+   "kanji": "手",
+   "meaning": "hand",
+   "reading": "te"
+  },
+  {
+   "kanji": "空",
+   "meaning": "sky",
+   "reading": "sora"
+  },
+  {
+   "kanji": "雨",
+   "meaning": "rain",
+   "reading": "ame"
+  },
+  {
+   "kanji": "花",
+   "meaning": "flower",
+   "reading": "hana"
+  },
+  {
+   "kanji": "学",
+   "meaning": "study",
+   "reading": "manabu"
+  },
+  {
+   "kanji": "校",
+   "meaning": "school",
+   "reading": "kō"
+  },
+  {
+   "kanji": "先",
+   "meaning": "ahead, previous",
+   "reading": "saki"
+  },
+  {
+   "kanji": "生",
+   "meaning": "life, birth",
+   "reading": "sei"
+  },
+  {
+   "kanji": "車",
+   "meaning": "car",
+   "reading": "kuruma"
+  },
+  {
+   "kanji": "電",
+   "meaning": "electricity",
+   "reading": "den"
+  },
+  {
+   "kanji": "語",
+   "meaning": "language",
+   "reading": "go"
+  },
+  {
+   "kanji": "海",
+   "meaning": "sea",
+   "reading": "umi"
+  },
+  {
+   "kanji": "道",
+   "meaning": "road, way",
+   "reading": "michi"
+  },
+  {
+   "kanji": "春",
+   "meaning": "spring",
+   "reading": "haru"
+  }
+ ],
+ "words": [
+  {
+   "en": "dog",
+   "ja": "inu (いぬ)"
+  },
+  {
+   "en": "cat",
+   "ja": "neko (ねこ)"
+  },
+  {
+   "en": "book",
+   "ja": "hon (ほん)"
+  },
+  {
+   "en": "school",
+   "ja": "gakkō (がっこう)"
+  },
+  {
+   "en": "friend",
+   "ja": "tomodachi (ともだち)"
+  },
+  {
+   "en": "teacher",
+   "ja": "sensei (せんせい)"
+  },
+  {
+   "en": "water",
+   "ja": "mizu (みず)"
+  },
+  {
+   "en": "morning",
+   "ja": "asa (あさ)"
+  },
+  {
+   "en": "night",
+   "ja": "yoru (よる)"
+  },
+  {
+   "en": "train",
+   "ja": "densha (でんしゃ)"
+  },
+  {
+   "en": "flower",
+   "ja": "hana (はな)"
+  },
+  {
+   "en": "rain",
+   "ja": "ame (あめ)"
+  },
+  {
+   "en": "summer",
+   "ja": "natsu (なつ)"
+  },
+  {
+   "en": "winter",
+   "ja": "fuyu (ふゆ)"
+  },
+  {
+   "en": "red",
+   "ja": "akai (あかい)"
+  },
+  {
+   "en": "big",
+   "ja": "ōkii (おおきい)"
+  },
+  {
+   "en": "small",
+   "ja": "chiisai (ちいさい)"
+  },
+  {
+   "en": "to eat",
+   "ja": "taberu (たべる)"
+  },
+  {
+   "en": "to run",
+   "ja": "hashiru (はしる)"
+  },
+  {
+   "en": "to read",
+   "ja": "yomu (よむ)"
+  },
+  {
+   "en": "family",
+   "ja": "kazoku (かぞく)"
+  },
+  {
+   "en": "sea",
+   "ja": "umi (うみ)"
+  }
+ ],
+ "lab": [
+  {
+   "item": "Frog",
+   "group": "Animal"
+  },
+  {
+   "item": "Salmon",
+   "group": "Animal"
+  },
+  {
+   "item": "Beetle",
+   "group": "Animal"
+  },
+  {
+   "item": "Crow",
+   "group": "Animal"
+  },
+  {
+   "item": "Jellyfish",
+   "group": "Animal"
+  },
+  {
+   "item": "Bamboo",
+   "group": "Plant"
+  },
+  {
+   "item": "Moss",
+   "group": "Plant"
+  },
+  {
+   "item": "Cherry tree",
+   "group": "Plant"
+  },
+  {
+   "item": "Rice",
+   "group": "Plant"
+  },
+  {
+   "item": "Fern",
+   "group": "Plant"
+  },
+  {
+   "item": "Quartz",
+   "group": "Mineral"
+  },
+  {
+   "item": "Salt",
+   "group": "Mineral"
+  },
+  {
+   "item": "Granite",
+   "group": "Mineral"
+  },
+  {
+   "item": "Iron ore",
+   "group": "Mineral"
+  },
+  {
+   "item": "Diamond",
+   "group": "Mineral"
+  },
+  {
+   "item": "Mushroom",
+   "group": "Fungus"
+  },
+  {
+   "item": "Yeast",
+   "group": "Fungus"
+  },
+  {
+   "item": "Mold",
+   "group": "Fungus"
+  }
+ ],
+ "timeline": [
+  {
+   "event": "Jōmon pottery is made",
+   "year": -10000
+  },
+  {
+   "event": "Rice farming spreads (Yayoi period)",
+   "year": -300
+  },
+  {
+   "event": "Capital moves to Nara",
+   "year": 710
+  },
+  {
+   "event": "Capital moves to Heian-kyō (Kyoto)",
+   "year": 794
+  },
+  {
+   "event": "The Tale of Genji is written",
+   "year": 1008
+  },
+  {
+   "event": "Kamakura shogunate begins",
+   "year": 1185
+  },
+  {
+   "event": "Mongol invasions are turned back",
+   "year": 1274
+  },
+  {
+   "event": "Muromachi shogunate begins",
+   "year": 1336
+  },
+  {
+   "event": "Battle of Sekigahara",
+   "year": 1600
+  },
+  {
+   "event": "Edo shogunate begins",
+   "year": 1603
+  },
+  {
+   "event": "Commodore Perry's black ships arrive",
+   "year": 1853
+  },
+  {
+   "event": "Meiji Restoration",
+   "year": 1868
+  },
+  {
+   "event": "Great Kantō earthquake",
+   "year": 1923
+  },
+  {
+   "event": "Tokyo hosts its first Olympics",
+   "year": 1964.5
+  },
+  {
+   "event": "Shinkansen bullet train opens",
+   "year": 1964
+  },
+  {
+   "event": "Heisei era begins",
+   "year": 1989
+  }
+ ],
+ "scienceFacts": [
+  {
+   "level": 2,
+   "q": "Chemical symbol Fe is...",
+   "a": "Iron",
+   "wrong": [
+    "Fluorine",
+    "Lead",
+    "Francium"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Chemical symbol Na is...",
+   "a": "Sodium",
+   "wrong": [
+    "Nitrogen",
+    "Neon",
+    "Nickel"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Chemical symbol Au is...",
+   "a": "Gold",
+   "wrong": [
+    "Silver",
+    "Aluminium",
+    "Argon"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Chemical symbol K is...",
+   "a": "Potassium",
+   "wrong": [
+    "Krypton",
+    "Calcium",
+    "Carbon"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Chemical symbol Cu is...",
+   "a": "Copper",
+   "wrong": [
+    "Curium",
+    "Calcium",
+    "Cobalt"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "The planet closest to the Sun is...",
+   "a": "Mercury",
+   "wrong": [
+    "Venus",
+    "Mars",
+    "Earth"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "The largest planet is...",
+   "a": "Jupiter",
+   "wrong": [
+    "Saturn",
+    "Neptune",
+    "Earth"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "The unit of force is the...",
+   "a": "Newton",
+   "wrong": [
+    "Joule",
+    "Watt",
+    "Pascal"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "The unit of energy is the...",
+   "a": "Joule",
+   "wrong": [
+    "Newton",
+    "Volt",
+    "Ampere"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Water boils at sea level at...",
+   "a": "100 °C",
+   "wrong": [
+    "90 °C",
+    "120 °C",
+    "80 °C"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Plants take in this gas for photosynthesis:",
+   "a": "Carbon dioxide",
+   "wrong": [
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "The organ that pumps blood is the...",
+   "a": "Heart",
+   "wrong": [
+    "Liver",
+    "Lungs",
+    "Kidney"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "A whale is a...",
+   "a": "Mammal",
+   "wrong": [
+    "Fish",
+    "Reptile",
+    "Amphibian"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "A frog is an...",
+   "a": "Amphibian",
+   "wrong": [
+    "Reptile",
+    "Mammal",
+    "Fish"
+   ]
+  },
+  {
+   "level": 2,
+   "q": "Ice melting into water is a change from...",
+   "a": "Solid to liquid",
+   "wrong": [
+    "Liquid to gas",
+    "Gas to liquid",
+    "Liquid to solid"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Neutral water has a pH of...",
+   "a": "7",
+   "wrong": [
+    "0",
+    "14",
+    "5"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "NaCl is the formula for...",
+   "a": "Table salt",
+   "wrong": [
+    "Baking soda",
+    "Chlorine gas",
+    "Sugar"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "CO₂ is...",
+   "a": "Carbon dioxide",
+   "wrong": [
+    "Carbon monoxide",
+    "Cobalt oxide",
+    "Calcium oxide"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Ohm's law says V equals...",
+   "a": "I × R",
+   "wrong": [
+    "I ÷ R",
+    "R ÷ I",
+    "I + R"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Gravity at Earth's surface is about...",
+   "a": "9.8 m/s²",
+   "wrong": [
+    "1.6 m/s²",
+    "98 m/s²",
+    "3.0 m/s²"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Light travels at about...",
+   "a": "300,000 km/s",
+   "wrong": [
+    "3,000 km/s",
+    "30,000 km/s",
+    "3,000,000 km/s"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Cells make most of their energy in the...",
+   "a": "Mitochondria",
+   "wrong": [
+    "Nucleus",
+    "Ribosomes",
+    "Cell wall"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "An acid plus a base gives salt and...",
+   "a": "Water",
+   "wrong": [
+    "Oxygen",
+    "Hydrogen",
+    "Carbon dioxide"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "The particle with no charge is the...",
+   "a": "Neutron",
+   "wrong": [
+    "Proton",
+    "Electron",
+    "Ion"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Plants release this gas in photosynthesis:",
+   "a": "Oxygen",
+   "wrong": [
+    "Carbon dioxide",
+    "Nitrogen",
+    "Methane"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Kinetic energy is ½ × m ×...",
+   "a": "v²",
+   "wrong": [
+    "v",
+    "g × h",
+    "a"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "Genetic information is stored in...",
+   "a": "DNA",
+   "wrong": [
+    "ATP",
+    "Glucose",
+    "Chlorophyll"
+   ]
+  },
+  {
+   "level": 3,
+   "q": "The most common gas in air is...",
+   "a": "Nitrogen",
+   "wrong": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Argon"
+   ]
+  }
+ ]
 }

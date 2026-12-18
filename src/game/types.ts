@@ -209,6 +209,8 @@ export type Pending =
       year: number
     }
   | { kind: 'yearEnd'; stage: Stage; year: number; traitOptions: string[] }
+  /** What happened this turn, with notes from class. Always first after a turn. */
+  | { kind: 'report'; title: string; changes: string[]; notes: string[]; warnings: string[] }
 
 export type Gender = 'girl' | 'boy'
 

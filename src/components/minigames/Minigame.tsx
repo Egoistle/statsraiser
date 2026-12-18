@@ -10,7 +10,7 @@ import { TimingGame } from './TimingGame'
  * `anxious` (Test anxiety) shortens the timer and narrows the targets.
  */
 export function Minigame({ id, level, anxious, onDone }: { id: MinigameId; level: number; anxious: boolean; onDone: (bonus: number) => void }) {
-  const seconds = anxious ? 15 : 25
+  const seconds = anxious ? 30 : 45
   switch (id) {
     case 'kanji':
       return <QuizGame seconds={seconds} next={kanjiQuestion} onDone={onDone} />
@@ -19,9 +19,9 @@ export function Minigame({ id, level, anxious, onDone }: { id: MinigameId; level
     case 'words':
       return <QuizGame seconds={seconds} next={wordQuestion} onDone={onDone} />
     case 'lab':
-      return <QuizGame seconds={seconds} next={labQuestion} onDone={onDone} />
+      return <QuizGame seconds={seconds} next={() => labQuestion(level)} onDone={onDone} />
     case 'timeline':
-      return <TimelineGame seconds={seconds + 5} onDone={onDone} />
+      return <TimelineGame seconds={seconds - 15} onDone={onDone} />
     case 'timing':
       return <TimingGame hard={anxious} onDone={onDone} />
     case 'rhythm':

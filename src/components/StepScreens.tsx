@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { finishExam } from '../game/exams'
 import { scarStrength } from '../game/rules'
-import { chooseEvent, finishClubEvent, finishYearEnd, yearReport } from '../game/school'
+import { describeChanges } from '../game/changes'
+import { chooseEvent, finishClubEvent, finishReport, finishYearEnd, yearReport } from '../game/school'
 import { statLabel } from '../game/stats'
 import { trait } from '../game/data'
 import type { MinigameId, Pending, Run, StatId } from '../game/types'
@@ -24,8 +25,10 @@ function level(run: Run): number {
 export function StepScreen({ run, onDone }: { run: Run; onDone: (r: Run) => void }) {
   const step = run.pending[0]
   switch (step.kind) {
+    case 'report':
+      return <ReportScreen step={step} onDone={() => onDone(finishReport(run))} />
     case 'event':
-      return <EventScreen step={step} onChoose={(i) => onDone(chooseEvent(run, i))} />
+      return <EventScreen key={run.log.length} run={run} step={step} onDone={onDone} />
     case 'exam':
       return <ExamScreen key={run.exams.length} run={run} step={step} onDone={onDone} />
     case 'clubEvent':
@@ -35,14 +38,64 @@ export function StepScreen({ run, onDone }: { run: Run; onDone: (r: Run) => void
   }
 }
 
-function EventScreen({ step, onChoose }: { step: Extract<Pending, { kind: 'event' }>; onChoose: (i: number) => void }) {
+function ReportScreen({ step, onDone }: { step: Extract<Pending, { kind: 'report' }>; onDone: () => void }) {
+  return (
+    <main className="card">
+      <h1>{step.title}</h1>
+      <h3>Changes</h3>
+      <p>{step.changes.join(', ') || 'Nothing changed.'}</p>
+      {step.warnings.map((w) => (
+        <p key={w} className="muted">
+          {w}
+        </p>
+      ))}
+      {step.notes.length > 0 && (
+        <>
+          <h3>Notes from class</h3>
+          <ul>
+            {step.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <p className="muted small">These come up in the Kanji and Timeline minigames.</p>
+        </>
+      )}
+      <button className="primary" onClick={onDone}>
+        Continue
+      </button>
+    </main>
+  )
+}
+
+function EventScreen({ run, step, onDone }: { run: Run; step: Extract<Pending, { kind: 'event' }>; onDone: (r: Run) => void }) {
+  const [result, setResult] = useState<{ run: Run; choice: string; changes: string[] } | null>(null)
+  if (result) {
+    return (
+      <main className="card">
+        <h1>{step.title}</h1>
+        <p>{result.choice}.</p>
+        <p>
+          <strong>Result:</strong> {result.changes.join(', ') || 'nothing changes.'}
+        </p>
+        <button className="primary" onClick={() => onDone(result.run)}>
+          Continue
+        </button>
+      </main>
+    )
+  }
   return (
     <main className="card">
       <h1>{step.title}</h1>
       {step.text && <p>{step.text}</p>}
       <div className="choices-col">
         {step.choices.map((c, i) => (
-          <button key={i} onClick={() => onChoose(i)}>
+          <button
+            key={i}
+            onClick={() => {
+              const next = chooseEvent(run, i)
+              setResult({ run: next, choice: c.text, changes: describeChanges(run, next) })
+            }}
+          >
             {c.text}
           </button>
         ))}

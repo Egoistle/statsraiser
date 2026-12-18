@@ -48,3 +48,11 @@ button.big { font-size: 1.2rem; padding: 0.5rem 1rem; min-width: 4rem; }
 .timing-bar .marker { position: absolute; top: -4px; bottom: -4px; width: 4px; background: #224; margin-left: -2px; }
 .beat { width: 80px; height: 80px; border-radius: 50%; background: #ddd; margin: 1rem auto; transition: background 0.05s; }
 .beat.lit { background: #e0a100; }
+.upcoming, .preview { border: 1px solid #eee; border-radius: 6px; padding: 0.25rem 0.75rem; margin-bottom: 0.75rem; }
+.upcoming ul { margin: 0.25rem 0; padding-left: 1.1rem; }
+.upcoming h3, .preview h3 { font-size: 1rem; margin: 0.4rem 0 0.2rem; }
+.preview p { margin: 0.3rem 0; }
+.exam-tag { color: #b3261e; font-weight: 600; }
+.guide { margin: 0.5rem 0; }
+.guide summary { cursor: pointer; font-weight: 600; }
+.guide td { vertical-align: top; padding: 3px 6px; border-bottom: 1px solid #f0f0f0; }

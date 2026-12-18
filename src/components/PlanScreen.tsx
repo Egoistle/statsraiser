@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { turnLabel, isMonthly } from '../game/calendar'
-import { CLUBS, club } from '../game/data'
+import { ACTIVITIES, CLUBS, club } from '../game/data'
 import {
   SLOT_IDS,
   agreeChance,
@@ -9,8 +9,12 @@ import {
   canChangeClub,
   childCost,
   clubsOpen,
+  activityOpen,
+  activitySummary,
   defaultPlan,
   energyCost,
+  previewTurn,
+  upcomingEvents,
   joinClub,
   projectEnergy,
   slotLabel,
@@ -32,6 +36,8 @@ export function PlanScreen({ run, onChange, onPlay }: { run: Run; onChange: (r: 
     return out
   })
   const energy = projectEnergy(run, fitted)
+  const preview = previewTurn(run, fitted)
+  const coming = upcomingEvents(run)
 
   function set(week: number, slot: SlotId, value: string) {
     setWeeks(fitted.map((w, i) => (i === week ? { ...w, [slot]: value } : w)))
@@ -59,13 +65,32 @@ export function PlanScreen({ run, onChange, onPlay }: { run: Run; onChange: (r: 
         Allowance ¥{allowance(run).toLocaleString()} a month. Energy refills a little each week; Rest and hobbies bring more back.{weekNote}
       </p>
 
+      <section className="upcoming">
+        <h3>Coming up</h3>
+        <ul>
+          {coming.map((c) => (
+            <li key={c.label}>
+              <strong>{c.label}:</strong>{' '}
+              {c.events.length === 0
+                ? <span className="muted">nothing special</span>
+                : c.events.map((e, i) => (
+                    <span key={e.id} className={e.kind === 'exam' ? 'exam-tag' : ''}>
+                      {i > 0 && ', '}
+                      {e.name}
+                    </span>
+                  ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="requests">
         <div className="row">
           <strong>Juku:</strong>
           {run.parentPaid.includes('juku') ? (
             <>
               <span>your parents pay.</span>
-              <button onClick={() => onChange(stopPaid(run, 'juku'))}>Stop juku</button>
+              <button onClick={() => confirm('Stop juku? Your parents may say no if you ask again later.') && onChange(stopPaid(run, 'juku'))}>Stop juku</button>
             </>
           ) : run.asked.includes('juku') ? (
             <span className="muted">your parents said no. Ask again next turn.</span>
@@ -91,7 +116,7 @@ export function PlanScreen({ run, onChange, onPlay }: { run: Run; onChange: (r: 
                 </button>
               </>
             )}
-            {run.club && <button onClick={() => onChange(stopPaid(run, 'club'))}>Quit</button>}
+            {run.club && <button onClick={() => confirm(`Quit the ${club(run.club!).name} club? You can only join or switch once a school year.`) && onChange(stopPaid(run, 'club'))}>Quit</button>}
           </div>
         )}
       </section>
@@ -143,10 +168,42 @@ export function PlanScreen({ run, onChange, onPlay }: { run: Run; onChange: (r: 
       </table>
       <div className="row">
         <button onClick={() => setWeeks(fitted.map(() => ({ ...fitted[0] })))}>Copy week 1 to all weeks</button>
+        <button onClick={() => setWeeks(fitted.map(() => ({ afterSchool: 'rest', evening: 'rest', weekend: 'rest' })))}>Reset all to Rest</button>
         <button className="primary" onClick={() => onPlay(fitted)}>
           Play this {run.stage === 'elementary' ? 'term' : run.half ? 'half-month' : 'month'}
         </button>
       </div>
+      <section className="preview">
+        <h3>Expected this {run.stage === 'elementary' ? 'term' : run.half ? 'half-month' : 'month'}</h3>
+        <p>{preview.changes.join(', ') || 'No changes.'}</p>
+        {preview.warnings.map((w) => (
+          <p key={w} className="warn">
+            {w}
+          </p>
+        ))}
+        <p className="muted small">Includes the allowance. Events, luck and tests can change the real result.</p>
+      </section>
+
+      <details className="guide">
+        <summary>What each action does</summary>
+        <table>
+          <tbody>
+            {ACTIVITIES.filter((a) => activityOpen(run, a)).map((a) => (
+              <tr key={a.id}>
+                <td>
+                  <strong>{a.id === 'club' && run.club ? `${club(run.club).name} club` : a.name}</strong>
+                </td>
+                <td>{activitySummary(run, a)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="muted small">
+          Gains are base values: they grow as a stat gets higher, and Passion, traits, the school stage and high Stress change them.
+          {run.stage === 'elementary' && ' Elementary gains are halved, but each term plays 12 weeks.'}
+        </p>
+      </details>
+
       <p className="muted small">
         If Energy runs out, a slot becomes Rest and adds Stress. Above {70} Stress, gains drop 30%; at 100, {name} burns out.
       </p>
