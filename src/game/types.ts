@@ -19,7 +19,7 @@ export type StatId =
   | 'etiquette'
   | 'willpower'
 
-/** Child's stats: every stat id, values 0 to 999. */
+/** Child's stats: every stat id. 0 to 100 in the test build (decimals are kept, the UI rounds down). */
 export type Stats = Record<StatId, number>
 
 /** How high each stat can go this run. Inherited from the parents. */
@@ -27,13 +27,13 @@ export type TalentCaps = Record<StatId, number>
 
 /** Values that are not raised directly by study. */
 export interface Meters {
-  /** Spent by activities, refills each turn. Max = 6 + Stamina / 200. */
+  /** Action points. Max 20, +4 a week on its own, spent by activities. */
   energy: number
   /** 0 to 100. Above 70 gains drop 30%; at 100 the child burns out. */
   stress: number
   /** -2 to +2. Changes exam rolls and event outcomes. */
   mood: number
-  /** The family's yen. */
+  /** The child's own yen, from allowance and part-time work. */
   money: number
   /** 0 to 100. Standing in class. */
   popularity: number
@@ -42,10 +42,13 @@ export interface Meters {
 export type MeterId = keyof Meters
 
 /** School stage. A run moves through these in order. */
-export type Stage = 'early' | 'elementary' | 'middle' | 'high' | 'ronin'
+export type Stage = 'early' | 'elementary' | 'middle' | 'high' | 'ronin' | 'graduated'
 
-/** The three activity slots in each school-year turn. */
+/** The three activity slots in each week. In summer break After school is shown as Daytime. */
 export type SlotId = 'afterSchool' | 'evening' | 'weekend'
+
+/** One week of a plan. A value is an activity id, or "id:subject" for study activities. */
+export type WeekPlan = Record<SlotId, string | null>
 
 /** One turn: a year (early childhood), a term (elementary) or a month. */
 export interface Turn {
@@ -54,12 +57,14 @@ export interface Turn {
   year: number
   /** 1 to 12 for monthly turns, the term (1 to 3) in elementary, 0 in early childhood. */
   month: number
-  /** The activity picked for each slot, or null if left empty. */
-  slots: Record<SlotId, string | null>
+  /** 1 or 2 for the two half-month turns of August, otherwise 0. */
+  half: number
+  /** The plan: 4 weeks (2 in a half-month, 1 in early childhood). */
+  weeks: WeekPlan[]
 }
 
 /** Something to change when an activity or event resolves. */
-export type Effects = Partial<Record<StatId | MeterId, number>>
+export type Effects = Partial<Record<StatId | MeterId | 'favor', number>>
 
 /** A school-year activity (see "Activities" in the design doc). */
 export interface Activity {
@@ -67,15 +72,23 @@ export interface Activity {
   name: string
   /** Which slots it can go in. */
   slots: SlotId[]
-  /** Energy it spends. */
+  /** Energy it spends before the Stamina discount. */
   energy: number
-  /** Yen per month. Negative means it earns money. */
+  /** Yen from the child's money each time. Negative means it earns money. */
   cost: number
+  /** Who pays. "parents" means the player has to ask them first. */
+  paidBy: 'child' | 'parents'
   effects: Effects
+  /** If set, the player picks a subject and it gains this much. */
+  subjectGain?: number
   /** Stress change (negative lowers Stress). */
   stress: number
   /** Stages where it is available. Missing means every school stage. */
   stages?: Stage[]
+  /** Summer group for the August bonuses. */
+  summer?: 'cram' | 'recharge' | 'friends'
+  /** Only shown after the first burnout. */
+  afterBurnout?: boolean
 }
 
 /** What the child loves. One per early-childhood activity. */
@@ -98,17 +111,18 @@ export interface EarlyActivity {
   passion: PassionId
 }
 
-/** A small random event between turns, with no choice yet. */
-export interface RandomEvent {
-  id: string
-  stage: Stage
+export interface EventChoice {
   text: string
   effects: Effects
 }
 
-export interface EventChoice {
+/** A small random event between turns. With choices the player picks one. */
+export interface RandomEvent {
+  id: string
+  stage: Stage | 'school'
   text: string
   effects: Effects
+  choices?: EventChoice[]
 }
 
 /** A fixed event on the school calendar. */
@@ -118,34 +132,83 @@ export interface CalendarEvent {
   /** 1 = January ... 12 = December. */
   month: number
   stages: Stage[]
+  /** School years it happens in. Missing means every year. */
+  years?: number[]
   kind: 'exam' | 'festival' | 'trip' | 'ceremony' | 'break'
+  effects?: Effects
   choices: EventChoice[]
 }
 
-export type CharacterRole =
-  | 'classmate'
-  | 'bestFriend'
-  | 'rival'
-  | 'senpai'
-  | 'kohai'
-  | 'romance'
-  | 'parent'
-  | 'teacher'
+export type IncomeClassId = 'poor' | 'lowerMiddle' | 'middle' | 'upperMiddle' | 'affluent'
 
-/** A named character (see "Social systems" in the design doc). */
-export interface Character {
+/** Family income class (see "Money and allowance" in the design doc). */
+export interface IncomeClass {
+  id: IncomeClassId
+  name: string
+  /** Monthly allowance in yen by stage. */
+  allowance: { elementary: number; middle: number; high: number }
+  /** Chance the parents agree to pay for juku or a club, 0 to 1. */
+  agree: number
+}
+
+/** A school club (bukatsu). */
+export interface Club {
   id: string
   name: string
-  role: CharacterRole
-  /** 0 to 100. */
-  affinity: number
-  /** Romance candidates only, 0 to 100. Also the % chance of a yes. */
-  romance?: number
-  /** Perk unlocked at Affinity 60, if any. */
-  perk?: string
-  /** Romance candidates only: event ids unlocked at Romance 20, 40, 60, 80, 90. */
-  storyline?: string[]
+  kind: 'sports' | 'culture'
+  /** The stat a club event checks. */
+  stat: StatId
+  /** Gains from each week of club activity. */
+  effects: Effects
+  /** Tournament or contest minigame, if any. */
+  minigame?: 'timing' | 'rhythm'
 }
+
+/** A trait picked at year end, or a Burnout scar. */
+export interface Trait {
+  id: string
+  name: string
+  description: string
+  kind: 'good' | 'scar'
+  /** Scars only: the description once eased by a recovery arc. */
+  easedDescription?: string
+}
+
+export interface Scar {
+  id: string
+  eased: boolean
+}
+
+export type HighSchoolTier = 'elite' | 'upper' | 'mid' | 'lower' | 'vocational'
+
+export type MinigameId = 'kanji' | 'sums' | 'words' | 'lab' | 'timeline' | 'timing' | 'rhythm'
+
+/** A finished test. */
+export interface ExamResult {
+  name: string
+  stage: Stage
+  year: number
+  scores: Partial<Record<StatId, number>>
+  total: number
+  /** Place in a class of 35, or 0 for entrance exams. */
+  rank: number
+}
+
+/** Something waiting for the player after a turn resolves, shown one at a time. */
+export type Pending =
+  | { kind: 'event'; title: string; text: string; choices: EventChoice[] }
+  | { kind: 'clubEvent'; clubId: string; title: string; target: number; minigame?: 'timing' | 'rhythm' }
+  | {
+      kind: 'exam'
+      name: string
+      subjects: StatId[]
+      difficulty: number
+      /** Entrance exams decide the next school instead of a class rank. */
+      entrance: 'highSchool' | 'commonTest' | null
+      stage: Stage
+      year: number
+    }
+  | { kind: 'yearEnd'; stage: Stage; year: number; traitOptions: string[] }
 
 export type Gender = 'girl' | 'boy'
 
@@ -169,13 +232,46 @@ export interface Run {
   /** Age in years. */
   age: number
   stage: Stage
+  /** School year within the stage, from 1. 0 in early childhood. */
+  year: number
+  /** Calendar month (1 to 12) in middle and high school, term (1 to 3) in elementary. */
+  month: number
+  /** 1 or 2 in the August half-month turns, otherwise 0. */
+  half: number
+  /** Family income class. Will move to Family once generations are built. */
+  incomeClass: IncomeClassId
+  /** 0 to 100, how the parents see the child. 50 is neutral. */
+  parentFavor: number
+  /** Paid activities the parents agreed to pay for ("juku", "club"). */
+  parentPaid: string[]
+  /** Paid activities already asked about this turn. */
+  asked: string[]
+  /** Club id, from middle school. */
+  club: string | null
+  /** "stage-year" of the last club switch (one switch a year). */
+  clubSwitched: string | null
+  highSchoolTier: HighSchoolTier | null
   /** Exposure points per Passion, built in early childhood. */
   exposure: Record<PassionId, number>
   /** The Passion picked at age 6. */
   passion: PassionId | null
   /** A second Passion at half strength, from an early spark. */
   sparkPassion: PassionId | null
+  /** Good trait ids picked at year end. */
   traits: string[]
+  /** Lasting negative traits from burnouts. Not inherited. */
+  scars: Scar[]
+  burnouts: number
+  /** True after a burnout: the next turn is spent resting. */
+  lostTurn: boolean
+  /** Weeks in a row with a counselor slot, and turns in a row with low Stress (recovery arcs). */
+  counselorStreak: number
+  calmStreak: number
+  exams: ExamResult[]
+  /** Club wins and prizes, for recommendations and majors later. */
+  achievements: string[]
+  /** Steps waiting for the player before the next plan. */
+  pending: Pending[]
   turns: Turn[]
   /** Short text log of what happened, newest last. */
   log: string[]

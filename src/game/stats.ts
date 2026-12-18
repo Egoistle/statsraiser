@@ -32,7 +32,8 @@ export const STAT_GROUPS: { name: string; stats: { id: StatId; label: string }[]
 
 export const STAT_IDS: StatId[] = STAT_GROUPS.flatMap((g) => g.stats.map((s) => s.id))
 
-export const STAT_MAX = 999
+/** Top of the stat scale. 100 in the test build, about 50,000 in the full game. */
+export const STAT_MAX = 100
 
 export const PASSION_LABELS: Record<PassionId, string> = {
   sports: 'Sports',
@@ -62,4 +63,15 @@ export const PASSION_STATS: Record<PassionId, StatId[]> = {
 /** A Stats object with every stat set to the same value. */
 export function makeStats(value: number): Stats {
   return Object.fromEntries(STAT_IDS.map((id) => [id, value])) as Stats
+}
+
+/** The five exam subjects, by stage. English starts in middle school. */
+export const SUBJECTS: StatId[] = ['japanese', 'math', 'english', 'science', 'social']
+export function subjectsFor(stage: string): StatId[] {
+  return stage === 'elementary' ? SUBJECTS.filter((s) => s !== 'english') : SUBJECTS
+}
+
+export function statLabel(id: StatId): string {
+  for (const g of STAT_GROUPS) for (const s of g.stats) if (s.id === id) return s.label
+  return id
 }

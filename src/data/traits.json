@@ -1,0 +1,19 @@
+[
+  { "id": "diligent", "name": "Diligent", "description": "+20% gains from self-study", "kind": "good" },
+  { "id": "bookworm", "name": "Bookworm", "description": "+15% Japanese and Social studies gains", "kind": "good" },
+  { "id": "numberSense", "name": "Number sense", "description": "+15% Math and Science gains", "kind": "good" },
+  { "id": "worldly", "name": "Worldly", "description": "+20% English gains", "kind": "good" },
+  { "id": "athletic", "name": "Athletic", "description": "+15% Sports and Stamina gains", "kind": "good" },
+  { "id": "artistic", "name": "Artistic", "description": "+15% Arts and Creativity gains", "kind": "good" },
+  { "id": "sociable", "name": "Sociable", "description": "+20% Charm gains, hanging out relieves 20% more Stress", "kind": "good" },
+  { "id": "earlyRiser", "name": "Early riser", "description": "+1 natural Energy refill a week", "kind": "good" },
+  { "id": "calm", "name": "Calm", "description": "-15% Stress from every source", "kind": "good" },
+  { "id": "thrifty", "name": "Thrifty", "description": "+25% allowance", "kind": "good" },
+  { "id": "coolHead", "name": "Cool head", "description": "+3 on every exam score", "kind": "good" },
+  { "id": "insomnia", "name": "Insomnia", "description": "Natural Energy refill drops from +4 to +2 a week", "easedDescription": "Natural Energy refill drops to +3 a week", "kind": "scar" },
+  { "id": "testAnxiety", "name": "Test anxiety", "description": "-5 on every exam score, and minigames get a shorter timer", "easedDescription": "-2 on every exam score", "kind": "scar" },
+  { "id": "withdrawn", "name": "Withdrawn", "description": "Charm and Popularity gains -30% (Affinity once friends are built)", "easedDescription": "Charm and Popularity gains -15%", "kind": "scar" },
+  { "id": "perfectionist", "name": "Perfectionist", "description": "Stress from a poor test rank doubles", "easedDescription": "Stress from a poor test rank +50%", "kind": "scar" },
+  { "id": "rebellious", "name": "Rebellious streak", "description": "10% chance a juku or study slot is skipped; Parent favor drops faster", "easedDescription": "5% chance a juku or study slot is skipped", "kind": "scar" },
+  { "id": "fragile", "name": "Fragile", "description": "Stress penalties start at 50 instead of 70", "easedDescription": "Stress penalties start at 60", "kind": "scar" }
+]
