@@ -1,0 +1,25 @@
+/* Minimal styles. Art and layout come later. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f6f5f2;
+}
+body { margin: 0; padding: 1rem; }
+h1, h2, h3 { margin: 0.25rem 0 0.5rem; }
+.layout { display: grid; grid-template-columns: 1fr 320px; gap: 1rem; max-width: 1000px; margin: 0 auto; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+.card, .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 0 auto 1rem; max-width: 640px; }
+.panel { max-width: none; }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.75rem 0; }
+.choices { list-style: none; padding: 0; }
+.muted { color: #777; }
+.log ul { padding-left: 1.2rem; max-height: 200px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 2px 4px; }
+td.num { text-align: right; width: 4rem; }
+td.bar { width: 45%; }
+td.bar meter { width: 100%; }
+button, input { font: inherit; padding: 0.3rem 0.7rem; }
+button.primary { background: #224; color: #fff; border: none; border-radius: 4px; }
+button:disabled { opacity: 0.5; }

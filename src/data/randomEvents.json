@@ -1,0 +1,7 @@
+[
+  { "id": "firstWord", "stage": "early", "text": "First word! Everyone argues about whether it was \"mama\" or \"papa\".", "effects": { "japanese": 5, "mood": 1 } },
+  { "id": "fever", "stage": "early", "text": "A bad fever keeps the family up for three nights.", "effects": { "stamina": -3, "mood": -1 } },
+  { "id": "grandparents", "stage": "early", "text": "A trip to the grandparents in the countryside.", "effects": { "science": 5, "etiquette": 5 } },
+  { "id": "parkFriend", "stage": "early", "text": "Made a friend at the park sandbox.", "effects": { "charm": 5 } },
+  { "id": "tantrum", "stage": "early", "text": "A huge tantrum in the supermarket.", "effects": { "willpower": 3, "mood": -1 } }
+]
