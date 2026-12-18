@@ -1,7 +1,7 @@
 // Shared game rules plus early childhood. They never change their inputs:
 // each one returns a new Run, which keeps React state updates simple and testable.
 // School-year rules are in school.ts, tests in exams.ts.
-import { BALANCE, EARLY_ACTIVITIES, NAMES, RANDOM_EVENTS } from './data'
+import { BALANCE, EARLY_ACTIVITIES, NAMES, RANDOM_EVENTS, heirloom } from './data'
 import { PASSION_IDS, PASSION_LABELS, PASSION_STATS, STAT_IDS, STAT_MAX, makeStats } from './stats'
 import type {
   ChildProfile,
@@ -110,6 +110,10 @@ export function gainMultiplier(run: Run, stat: StatId): number {
   for (const [id, [stats, bonus]] of Object.entries(TRAIT_STAT_BONUS)) {
     if (hasTrait(run, id) && stats.includes(stat)) m += bonus
   }
+  for (const id of run.heirlooms) {
+    const h = heirloom(id)
+    if (h.bonus && h.stats?.includes(stat)) m += h.bonus
+  }
   if (stat === 'charm') m *= 1 - 0.3 * scarStrength(run, 'withdrawn')
   if (run.meters.stress > stressThreshold(run)) m *= 1 - BALANCE.highStressPenalty
   return m
@@ -120,6 +124,7 @@ export function stressChange(run: Run, amount: number): number {
   if (amount <= 0) return amount
   let m = 1 - (BALANCE.willpowerStressCut * run.stats.willpower) / STAT_MAX
   if (hasTrait(run, 'calm')) m *= 0.85
+  for (const id of run.heirlooms) m *= 1 - (heirloom(id).stressCut ?? 0)
   return amount * m
 }
 
@@ -180,8 +185,24 @@ export function randomFamilyName(rng: Rng): string {
   return pick(NAMES.family, rng)
 }
 
+/** What a child inherits at birth. The first generation starts with nothing. */
+export interface Inheritance {
+  generation: number
+  traits: string[]
+  heirlooms: string[]
+  parents: string
+  adopted: boolean
+}
+
+const FIRST_GENERATION: Inheritance = { generation: 1, traits: [], heirlooms: [], parents: '', adopted: false }
+
 /** A new run at birth (age 0). */
-export function newRun(child: ChildProfile, caps: TalentCaps, incomeClass: IncomeClassId = 'middle'): Run {
+export function newRun(
+  child: ChildProfile,
+  caps: TalentCaps,
+  incomeClass: IncomeClassId = 'middle',
+  inherit: Inheritance = FIRST_GENERATION,
+): Run {
   const exposure = Object.fromEntries(PASSION_IDS.map((p) => [p, 0])) as Record<PassionId, number>
   return {
     child,
@@ -203,7 +224,7 @@ export function newRun(child: ChildProfile, caps: TalentCaps, incomeClass: Incom
     exposure,
     passion: null,
     sparkPassion: null,
-    traits: [],
+    traits: [...inherit.traits],
     scars: [],
     burnouts: 0,
     lostTurn: false,
@@ -213,9 +234,21 @@ export function newRun(child: ChildProfile, caps: TalentCaps, incomeClass: Incom
     achievements: [],
     pending: [],
     turns: [],
-    log: [`${child.givenName} ${child.familyName} is born.`],
+    log: [birthLine(child, inherit)],
     result: null,
+    generation: inherit.generation,
+    parents: inherit.parents,
+    adopted: inherit.adopted,
+    heirlooms: [...inherit.heirlooms],
+    awards: [],
+    peakStress: 0,
   }
+}
+
+function birthLine(child: ChildProfile, inherit: Inheritance): string {
+  const name = `${child.givenName} ${child.familyName}`
+  if (!inherit.parents) return `${name} is born.`
+  return inherit.adopted ? `${inherit.parents} adopt ${name}.` : `${name} is born to ${inherit.parents}.`
 }
 
 /** True if the same early activity was picked in each of the last `SPARK_STREAK` years. */

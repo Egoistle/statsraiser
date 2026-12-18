@@ -1,0 +1,33 @@
+{
+  "tiers": {
+    "S": { "name": "Top national university", "minTotal": 400, "target": 90, "steepness": 3, "income": 600000, "points": 100 },
+    "A": { "name": "Top private university", "minTotal": 300, "target": 70, "steepness": 2, "income": 500000, "points": 80 },
+    "B": { "name": "Major national or upper private university", "minTotal": 150, "target": 50, "steepness": 1.5, "income": 380000, "points": 60 },
+    "C": { "name": "Mid private university or junior college", "minTotal": 50, "target": 30, "steepness": 1, "income": 300000, "points": 40 },
+    "D": { "name": "Vocational school or first job", "minTotal": 0, "target": 15, "steepness": 1, "income": 220000, "points": 20 }
+  },
+  "awardPoints": 5,
+  "universities": [
+    { "id": "toto", "name": "Toto University", "tier": "S" },
+    { "id": "rakuhoku", "name": "Rakuhoku University", "tier": "S" },
+    { "id": "wakaba", "name": "Wakaba University", "tier": "A" },
+    { "id": "mitaka", "name": "Mitaka Gijuku University", "tier": "A" },
+    { "id": "kitakaze", "name": "Kitakaze National University", "tier": "B" },
+    { "id": "seiran", "name": "Seiran University", "tier": "B" },
+    { "id": "hoshizora", "name": "Hoshizora University", "tier": "C" },
+    { "id": "sakuragaoka", "name": "Sakuragaoka Junior College", "tier": "C" }
+  ],
+  "majors": [
+    { "id": "literature", "name": "Literature", "stat": "japanese", "careers": ["editor", "writer", "teacher"] },
+    { "id": "mathematics", "name": "Mathematics", "stat": "math", "careers": ["actuary", "programmer", "teacher"] },
+    { "id": "economics", "name": "Economics", "stat": "math", "careers": ["banker", "tradingCompany", "civilServant"] },
+    { "id": "languages", "name": "Foreign languages", "stat": "english", "careers": ["translator", "flightAttendant", "tradingCompany"] },
+    { "id": "biology", "name": "Biology", "stat": "science", "careers": ["researcher", "pharmacist", "doctor"] },
+    { "id": "engineering", "name": "Engineering", "stat": "science", "careers": ["engineer", "architect"] },
+    { "id": "law", "name": "Law", "stat": "social", "careers": ["lawyer", "civilServant", "police"] },
+    { "id": "history", "name": "History", "stat": "social", "careers": ["curator", "teacher", "journalist"] },
+    { "id": "sportsScience", "name": "Sports science", "stat": "sports", "careers": ["athlete", "coach", "physicalTherapist"] },
+    { "id": "fineArts", "name": "Fine arts and music", "stat": "arts", "careers": ["artist", "musician", "designer"] },
+    { "id": "design", "name": "Design", "stat": "creativity", "careers": ["gameDesigner", "illustrator", "adCreative"] }
+  ]
+}

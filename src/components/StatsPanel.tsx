@@ -1,4 +1,5 @@
-import { club, incomeClass, trait } from '../game/data'
+import { club, heirloom, incomeClass, trait } from '../game/data'
+import { heirloomEffect } from '../game/heirlooms'
 import { allowance } from '../game/school'
 import { STAT_GROUPS, PASSION_LABELS, STAT_MAX } from '../game/stats'
 import type { Run } from '../game/types'
@@ -13,7 +14,7 @@ export function StatsPanel({ run }: { run: Run }) {
         {run.child.givenName} {run.child.familyName}
       </h2>
       <p className="muted">
-        Age {run.age} · {run.child.gender} · {incomeClass(run.incomeClass).name} income
+        Generation {run.generation} · Age {run.age} · {run.child.gender} · {incomeClass(run.incomeClass).name} income
         {run.passion && <> · loves {PASSION_LABELS[run.passion]}</>}
         {run.sparkPassion && <> · spark: {PASSION_LABELS[run.sparkPassion]}</>}
       </p>
@@ -89,6 +90,18 @@ export function StatsPanel({ run }: { run: Run }) {
             {run.traits.map((id) => (
               <li key={id} title={trait(id).description}>
                 {trait(id).name}: <span className="muted">{trait(id).description}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {run.heirlooms.length > 0 && (
+        <>
+          <h3>Heirlooms</h3>
+          <ul className="traits">
+            {run.heirlooms.map((id) => (
+              <li key={id}>
+                {heirloom(id).name}: <span className="muted">{heirloomEffect(heirloom(id))}</span>
               </li>
             ))}
           </ul>

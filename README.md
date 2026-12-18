@@ -30,9 +30,13 @@ Other commands:
 | `src/game/calendar.ts` | Where a run is in the school calendar (terms, months, August halves) and moving to the next turn |
 | `src/game/school.ts` | School years: planning a turn, playing it week by week, Energy, Stress, burnout, allowance, juku, clubs, year end |
 | `src/game/exams.ts` | Test scores, class rank and the high school entrance exam |
+| `src/game/university.ts` | After high school: university applications and acceptance chances, results, the ronin year, careers and income |
+| `src/game/marriage.ts` | The marriage picker: random candidates, "Looking for" traits, the yes chance, arranged marriage |
+| `src/game/inheritance.ts` | Passing on: run score, reputation, Talent caps and traits for the next child, heirloom picks, family tree records |
+| `src/game/heirlooms.ts` | Heirloom finds, rarities and the picks-per-generation table |
 | `src/game/stats.ts` | Stat ids, labels and groups |
-| `src/data/*.json` | Balance numbers: activities, clubs, traits, income classes, events, minigame questions, and `balance.json` for the tuning knobs. Edit these to tune the game |
-| `src/components/` | The screens (birth, early years, Passion pick, planner, events, tests, year end, stats panel) |
+| `src/data/*.json` | Balance numbers: activities, clubs, traits, income classes, events, minigame questions, universities and majors, careers, heirlooms, and `balance.json` for the tuning knobs. Edit these to tune the game |
+| `src/components/` | The screens (birth, early years, Passion pick, planner, events, tests, year end, university, career, marriage, next generation, family tree, stats panel) |
 | `src/components/minigames/` | The test and club minigames |
 
 ## What works so far
@@ -44,8 +48,15 @@ Other commands:
   Plan 4 weeks × 3 slots, with Energy, Stress, burnout scars, allowance, juku your parents pay for, clubs,
   calendar and random events, tests with optional minigames, class rank, the high school entrance exam,
   and a trait pick every March.
-- The run is saved in your browser, so a refresh doesn't lose it.
-- University applications, careers and the next generation are next.
+- After high school: apply to 3 university and major pairs with a shown chance, then enroll, take one
+  ronin year (a year at a yobiko and a Common Test retake), or go the vocational route.
+- Careers from the major (or by stat on the vocational route) set the next child's household income.
+- Marriage picker: propose to one of 4 candidates; a no means an arranged marriage. Same-sex couples adopt.
+- Next generation: Talent caps mix from both parents, traits and heirlooms carry down, family reputation
+  pays for extra heirloom picks, and a family tree records every generation.
+- The run and the family line are saved in your browser, so a refresh doesn't lose them.
+- Not built yet: friends, rival and romance storylines (the marriage picker only shows random people for now),
+  Legacy point unlocks, juku tiers and the chuju exam.
 
 ## Deploying
 

@@ -1,0 +1,20 @@
+{
+  "heirlooms": [
+    { "id": "abacus", "name": "Worn abacus", "rarity": "common", "stats": ["math"], "bonus": 0.05 },
+    { "id": "englishDictionary", "name": "Dog-eared English dictionary", "rarity": "common", "stats": ["english"], "bonus": 0.05 },
+    { "id": "sewingKit", "name": "Grandmother's sewing kit", "rarity": "common", "stats": ["arts"], "bonus": 0.05 },
+    { "id": "runningShoes", "name": "Sturdy running shoes", "rarity": "common", "stats": ["stamina", "sports"], "bonus": 0.05 },
+    { "id": "omamori", "name": "Faded omamori charm", "rarity": "common", "exam": 1 },
+    { "id": "grandfathersDictionary", "name": "Grandfather's kanji dictionary", "rarity": "rare", "stats": ["japanese"], "bonus": 0.08 },
+    { "id": "mapCollection", "name": "Old map collection", "rarity": "rare", "stats": ["social"], "bonus": 0.08 },
+    { "id": "microscope", "name": "Brass microscope", "rarity": "rare", "stats": ["science"], "bonus": 0.08 },
+    { "id": "vintageCamera", "name": "Vintage camera", "rarity": "epic", "stats": ["arts", "creativity"], "bonus": 0.1 },
+    { "id": "calligraphySet", "name": "Calligraphy set", "rarity": "epic", "stats": ["japanese", "etiquette"], "bonus": 0.1 },
+    { "id": "studyDesk", "name": "Ancestor's study desk", "rarity": "legendary", "stats": ["japanese", "math", "english", "science", "social"], "bonus": 0.08 },
+    { "id": "teaSet", "name": "Heirloom tea set", "rarity": "legendary", "stressCut": 0.1 },
+    { "id": "familyCrest", "name": "Family crest kimono", "rarity": "special", "stats": ["charm", "etiquette"], "bonus": 0.05, "allowance": 0.1 }
+  ],
+  "rarityWeights": { "common": 50, "rare": 25, "epic": 15, "legendary": 7, "special": 3 },
+  "findChance": 0.01,
+  "reputationCost": 10
+}

@@ -13,9 +13,10 @@ import {
   weekRepeats,
   weeksInTurn,
 } from './calendar'
-import { ACTIVITIES, BALANCE, CALENDAR_EVENTS, RANDOM_EVENTS, TRAITS, activity, club, incomeClass } from './data'
+import { ACTIVITIES, BALANCE, CALENDAR_EVENTS, RANDOM_EVENTS, TRAITS, activity, club, heirloom, incomeClass } from './data'
 import { describeChanges, describeEffects } from './changes'
 import { makeExam, yearAverage } from './exams'
+import { findHeirloom } from './heirlooms'
 import minigameData from '../data/minigames.json'
 import {
   applyEffects,
@@ -45,7 +46,8 @@ export function allowance(run: Run): number {
   const base = run.stage === 'elementary' ? table.elementary : run.stage === 'middle' ? table.middle : table.high
   const cut = Math.max(0, 1 - BALANCE.allowanceCutPerPaid * run.parentPaid.length)
   const thrifty = hasTrait(run, 'thrifty') ? 1.25 : 1
-  return Math.round(base * cut * thrifty)
+  const heirlooms = 1 + run.heirlooms.reduce((sum, id) => sum + (heirloom(id).allowance ?? 0), 0)
+  return Math.round(base * cut * thrifty * heirlooms)
 }
 
 /** Chance the parents agree to pay: income class, moved up to ±15% by Parent favor. */
@@ -80,7 +82,7 @@ export function stopPaid(run: Run, what: string): Run {
 // ---------- Clubs ----------
 
 export function clubsOpen(run: Run): boolean {
-  if (!isMonthly(run.stage)) return false
+  if (!isMonthly(run.stage) || run.stage === 'ronin') return false
   // 3rd years retire after the summer tournament.
   return !(run.year === 3 && (run.month >= 9 || run.month <= 3))
 }
@@ -126,6 +128,7 @@ function clubCheck(run: Run, clubId: string, target: number, bonus: number, titl
   if (roll >= target + C.margin) {
     next = applyEffects(next, { [c.stat]: C.goodStat, popularity: C.goodPopularity, stress: C.goodStress })
     next.achievements = [...next.achievements, `${title} (${turnLabel(run)})`]
+    next.awards = [...next.awards, c.stat]
     next.log.push(`${title}: a great result! ${statLabel(c.stat)} up, and it counts toward a recommendation.`)
   } else if (roll <= target - C.margin) {
     next = applyEffects(next, { mood: -1, stress: C.badStress })
@@ -526,6 +529,7 @@ export function playTurn(run: Run, weeks: WeekPlan[], rng: Rng): Run {
   next = endOfTurnDrift(next, tally, rng)
   const extra = next.log.slice(logStart)
 
+  next.peakStress = Math.max(next.peakStress, tally.burnedOut ? 100 : next.meters.stress)
   next.turns = [...next.turns, { stage: run.stage, year: run.year, month: run.month, half: run.half, weeks: plan }]
   next.asked = []
   next.lostTurn = tally.burnedOut
@@ -604,6 +608,8 @@ function endOfTurnDrift(run: Run, tally: TurnTally, rng: Rng): Run {
     next = applyEffects(next, { mood: 1, willpower: 0.5 })
     next.log.push(`Summer memory: ${memory}.`)
   }
+  if (run.stage === 'ronin') next = applyEffects(next, { stress: BALANCE.roninStress })
+  next = findHeirloom(next, rng)
   if (tally.studySlots >= BALANCE.hardMonthStudySlots * weekRepeats(run)) next = applyEffects(next, { willpower: 0.5 })
 
   // Popularity drifts toward a level set by Charm. Low Popularity weighs on the child.

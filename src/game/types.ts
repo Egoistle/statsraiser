@@ -278,13 +278,164 @@ export interface Run {
   /** Short text log of what happened, newest last. */
   log: string[]
   result: ResultTier | null
+  /** 1 for the first child of the family line. */
+  generation: number
+  /** Who raised this child, e.g. "Aoi and Ren". Empty for the first generation. */
+  parents: string
+  /** True if this child was adopted by a same-sex couple. */
+  adopted: boolean
+  /** Equipped heirloom ids: inherited ones plus any found this run. */
+  heirlooms: string[]
+  /** The stat each club achievement counted for (adds points to matching majors). */
+  awards: StatId[]
+  /** Highest Stress reached this run (for the run score). */
+  peakStress: number
+  /** University, career and marriage steps after graduation. */
+  ending?: Ending
+}
+
+// ---------- After high school (see "Endings and scoring" and "Inheritance" in the design doc) ----------
+
+export interface Major {
+  id: string
+  name: string
+  /** The stat the major check looks at. */
+  stat: StatId
+  careers: string[]
+}
+
+export interface University {
+  id: string
+  name: string
+  tier: ResultTier
+}
+
+export interface UniversityTier {
+  name: string
+  /** Minimum Common Test total to have any chance. */
+  minTotal: number
+  /** Major stat target. */
+  target: number
+  /** How fast the chance falls below the target. */
+  steepness: number
+  /** Base monthly income (yen) for careers from this tier. */
+  income: number
+  /** Points toward the run score. */
+  points: number
+}
+
+export interface Career {
+  id: string
+  name: string
+  /** Multiplies the tier's base income. */
+  factor: number
+  /** Lowest university tier that opens it. */
+  minTier?: ResultTier
+}
+
+/** Careers open without university. Income scales with one stat. */
+export interface VocationalCareer {
+  id: string
+  name: string
+  stat: StatId
+}
+
+/** One university and major pair the player applied to. */
+export interface Application {
+  universityId: string
+  majorId: string
+  chance: number
+  accepted: boolean
+}
+
+/** What a marriage candidate cares about most (see "Social systems" in the design doc). */
+export type LookingFor = 'goldDigger' | 'vain' | 'intellectual' | 'homebody' | 'romantic'
+
+/** A marriage candidate, and later the co-parent of the next child. */
+export interface Partner {
+  name: string
+  gender: Gender
+  caps: TalentCaps
+  /** Null for the arranged (omiai) partner. */
+  lookingFor: LookingFor | null
+  /** A good trait the partner may pass on. */
+  trait: string | null
+  arranged: boolean
+}
+
+export interface Ending {
+  step: 'apply' | 'results' | 'career' | 'marriage' | 'family'
+  applications: Application[]
+  /** The university the child goes to, or null for the vocational route. */
+  university: { universityId: string; majorId: string } | null
+  tier: ResultTier | null
+  career: string | null
+  /** Monthly income in yen. Sets the next child's income class. */
+  income: number
+  candidates: Partner[]
+  /** Who the player proposed to, and the answer. */
+  proposal: { index: number; accepted: boolean } | null
+  partner: Partner | null
+  /** The one heirloom that always passes down, rolled when the family step opens. */
+  randomHeirloom: string | null
+}
+
+export type HeirloomRarity = 'common' | 'rare' | 'epic' | 'legendary' | 'special'
+
+/** A family item with a small permanent buff (see "Heirlooms" in the design doc). */
+export interface Heirloom {
+  id: string
+  name: string
+  rarity: HeirloomRarity
+  /** Stats whose gains get `bonus` extra (0.05 = +5%). */
+  stats?: StatId[]
+  bonus?: number
+  /** Points added to every exam score. */
+  exam?: number
+  /** Share of incoming Stress removed. */
+  stressCut?: number
+  /** Extra allowance share. */
+  allowance?: number
+}
+
+/** A finished generation, for the family tree. */
+export interface GenerationRecord {
+  generation: number
+  name: string
+  gender: Gender
+  adopted: boolean
+  university: string | null
+  major: string | null
+  tier: ResultTier
+  career: string
+  income: number
+  bestStat: StatId
+  partner: string
+  score: number
+  burnouts: number
+}
+
+/** Everything the next child starts with, set when a generation passes on. */
+export interface NextChild {
+  generation: number
+  caps: TalentCaps
+  incomeClass: IncomeClassId
+  traits: string[]
+  heirlooms: string[]
+  parents: string
+  adopted: boolean
 }
 
 /** The whole family line: the thing that grows across runs. */
 export interface Family {
   familyName: string
-  generations: Run[]
+  /** Finished generations, oldest first. */
+  generations: GenerationRecord[]
+  /** Earned from each generation's result, spent on heirloom picks. */
   reputation: number
   legacyPoints: number
-  heirlooms: string[]
+  /** Rare and legendary heirlooms kept for a later run. */
+  heirloomStorage: string[]
+  /** Set between runs: what the next child starts with. */
+  next: NextChild | null
 }

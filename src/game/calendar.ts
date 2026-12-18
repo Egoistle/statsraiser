@@ -20,7 +20,7 @@ export const TERM_MONTHS: Record<number, number[]> = { 1: [4, 5, 6, 7, 8], 2: [9
 export const STAGE_YEARS: Partial<Record<Stage, number>> = { elementary: 6, middle: 3, high: 3 }
 
 export function isMonthly(stage: Stage): boolean {
-  return stage === 'middle' || stage === 'high'
+  return stage === 'middle' || stage === 'high' || stage === 'ronin'
 }
 
 export function isSchoolStage(stage: Stage): boolean {
@@ -65,6 +65,7 @@ const ORDINAL = ['', '1st', '2nd', '3rd', '4th', '5th', '6th']
 
 export function turnLabel(run: Run): string {
   if (run.stage === 'elementary') return `${STAGE_NAMES.elementary}, ${ORDINAL[run.year]} grade, ${ORDINAL[run.month]} term`
+  if (run.stage === 'ronin') return `${STAGE_NAMES.ronin}, ${MONTH_NAMES[run.month]}${run.half ? ` (${ORDINAL[run.half]} half)` : ''}`
   if (isMonthly(run.stage)) {
     const half = run.half ? ` (${ORDINAL[run.half]} half, summer break)` : ''
     return `${STAGE_NAMES[run.stage]}, ${ORDINAL[run.year]} year, ${MONTH_NAMES[run.month]}${half}`
@@ -96,7 +97,9 @@ export function advanceCalendar(run: Run): Run {
     } else if (month === 8 && half === 1) {
       half = 2
     } else if (month === 3) {
-      if (year < 3) {
+      if (stage === 'ronin') {
+        stage = 'graduated'
+      } else if (year < 3) {
         year += 1
         month = 4
       } else if (stage === 'middle') {
