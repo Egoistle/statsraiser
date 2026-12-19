@@ -63,3 +63,4 @@ tr.muted td { color: #999; }
 .partner { border: 1px solid #eee; border-radius: 6px; padding: 0.5rem; margin-bottom: 0.4rem; }
 .tree { margin-top: 1.5rem; }
 button.small { font-size: 0.8rem; padding: 0.1rem 0.4rem; }
+.dev { border-style: dashed; border-color: #c9a227; }

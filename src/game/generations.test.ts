@@ -232,3 +232,27 @@ describe('a whole life', () => {
     expect(family.next!.generation).toBe(2)
   })
 })
+
+describe('dev skips', () => {
+  it('jumps from birth to the end of high school with stats under the caps and a Common Test', async () => {
+    const { skipTo, skipTargets } = await import('./dev')
+    const run = newRun(child, makeStats(80), 'middle')
+    expect(skipTargets(run)).toEqual(['passion', 'middle', 'high', 'graduation'])
+    const done = skipTo(run, 'graduation', seeded(2))
+    expect(done.stage).toBe('graduated')
+    expect(done.passion).not.toBeNull()
+    expect(Math.max(...Object.values(done.stats))).toBeLessThanOrEqual(80)
+    expect(skipTargets(done)).toEqual([])
+    const apps = applyToUniversities(startApplications(done), [{ universityId: 'hoshizora', majorId: 'law' }], seeded(3))
+    expect(apps.ending!.applications).toHaveLength(1)
+  })
+
+  it('a skip to high school leaves a playable turn', async () => {
+    const { skipTo } = await import('./dev')
+    let run = skipTo(newRun(child, makeStats(80), 'middle'), 'high', seeded(4))
+    expect([run.stage, run.month, run.highSchoolTier !== null]).toEqual(['high', 4, true])
+    const week: WeekPlan = { afterSchool: 'rest', evening: 'selfStudy:math', weekend: 'rest' }
+    run = playTurn(run, [week, week, week, week], seeded(5))
+    expect(run.month).toBe(5)
+  })
+})

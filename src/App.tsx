@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BirthScreen } from './components/BirthScreen'
 import { EarlyYearScreen } from './components/EarlyYearScreen'
+import { DevPanel } from './components/DevPanel'
 import { EndingScreen } from './components/EndingScreens'
 import { PassionScreen } from './components/PassionScreen'
 import { PlanScreen } from './components/PlanScreen'
@@ -115,6 +116,7 @@ export default function App() {
     <div className="layout">
       <div>
         {screen}
+        <DevPanel run={run} onChange={setRun} />
         <section className="card log">
           <h3>Story so far</h3>
           <ul>
