@@ -17,7 +17,7 @@ import { ACTIVITIES, BALANCE, CALENDAR_EVENTS, RANDOM_EVENTS, TRAITS, activity, 
 import { describeChanges, describeEffects } from './changes'
 import { makeExam, yearAverage } from './exams'
 import { findHeirloom } from './heirlooms'
-import { CAST, addRomance, canDate, dateGain, queueRomance, romanceWith } from './romance'
+import { CAST, addRomance, canDate, dateGain, queueRomance, romanceWith, valentineChoices, whiteDayKey } from './romance'
 import minigameData from '../data/minigames.json'
 import {
   applyEffects,
@@ -413,7 +413,7 @@ function queueAfterTurn(run: Run, rng: Rng): Run {
     if (e.years && !e.years.includes(run.year)) continue
     if (run.half === 1 && e.month === 8) continue // August events fall in the 2nd half
     if (e.kind === 'exam') exams.push(makeExam(run, e.name, e.id, subjects))
-    else next = fireEvent(next, e.name, '', e.effects, e.choices)
+    else next = fireEvent(next, e.name, '', e.effects, e.id === 'valentine' ? valentineChoices(run, e.choices) : e.choices)
   }
 
   // Summer tournaments (sports, 1st half of August) and the culture festival (culture clubs) always trigger a club event.
@@ -660,7 +660,9 @@ export function chooseEvent(run: Run, index: number): Run {
   const choice = step.choices[index]
   const before = { ...run, pending: run.pending.slice(1) }
   let next = applyEffects(before, choice.effects)
-  if (choice.romance && step.castId) next = addRomance(next, step.castId, choice.romance)
+  const castId = choice.castId ?? step.castId
+  if (choice.romance && castId) next = addRomance(next, castId, choice.romance)
+  if (choice.whiteDay && castId) next = { ...next, romanceSeen: [...next.romanceSeen, `${whiteDayKey(next)}:${castId}`] }
   const changes = describeChanges(before, next)
   return { ...next, log: [...next.log, `${step.title}: ${choice.text}.${changes.length ? ` (${changes.join(', ')})` : ''}`] }
 }

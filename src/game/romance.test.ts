@@ -80,6 +80,32 @@ describe('romance', () => {
   })
 })
 
+describe('Valentine and White Day', () => {
+  it('lets chocolate go to a candidate, who answers on White Day', () => {
+    let run: Run = { ...highSchooler(), month: 2, romanceSeen: ['intro'] }
+    run = playTurn(run, Array(4).fill({ afterSchool: 'rest', evening: 'rest', weekend: 'rest' }), always(0.99))
+    run = finishReport(run)
+    const step = run.pending[0]
+    expect(step.kind === 'event' && step.title).toBe("Valentine's Day")
+    const choices = step.kind === 'event' ? step.choices : []
+    expect(choices.map((c) => c.text)).toContain('Give homemade chocolate to Shun')
+    expect(choices[0].text).toBe('Hand out chocolates to friends')
+    run = chooseEvent(run, choices.findIndex((c) => c.castId === 'shun'))
+    expect(romanceWith(run, 'shun')).toBe(8)
+    run = clearPending(run, always(0.5))
+    expect(run.month).toBe(3)
+    run = playTurn(run, Array(4).fill({ afterSchool: 'rest', evening: 'rest', weekend: 'rest' }), always(0.99))
+    expect(run.pending.some((p) => p.kind === 'event' && p.title === 'White Day with Shun')).toBe(true)
+  })
+
+  it('keeps the old choices before the cast is met', () => {
+    let run: Run = { ...highSchooler(), month: 2, romanceSeen: [] }
+    run = finishReport(playTurn(run, Array(4).fill({ afterSchool: 'rest', evening: 'rest', weekend: 'rest' }), always(0.99)))
+    const step = run.pending.find((p) => p.kind === 'event' && p.title === "Valentine's Day")
+    expect(step && step.kind === 'event' && step.choices).toHaveLength(2)
+  })
+})
+
 describe('romance in the marriage picker', () => {
   function atMarriage(romance: Record<string, number>): Run {
     const run = { ...highSchooler(), stage: 'graduated' as const, romance }

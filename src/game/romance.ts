@@ -69,6 +69,45 @@ function introStep(run: Run): Pending {
   }
 }
 
+/** Valentine's Day: once the cast is met, chocolate can go to one romance candidate instead of friends. */
+export function valentineChoices(run: Run, base: EventChoice[]): EventChoice[] {
+  if (!canDate(run)) return base
+  const gifts: EventChoice[] = CAST.map((c) => ({
+    text: `Give homemade chocolate to ${c.givenName}`,
+    effects: { money: -1500, stress: -3 },
+    romance: R.valentineGain,
+    castId: c.id,
+    whiteDay: true,
+  }))
+  return [base[0], ...gifts, ...base.slice(1)]
+}
+
+/** Marks who got Valentine's chocolate this school year. */
+export function whiteDayKey(run: Run): string {
+  return `whiteday-${run.stage}-${run.year}`
+}
+
+/** The White Day answer in March, from whoever got chocolate in February. */
+function whiteDayStep(run: Run): Pending | null {
+  if (run.month !== 3) return null
+  const key = (run.romanceSeen ?? []).find((s) => s.startsWith(`${whiteDayKey(run)}:`))
+  if (!key) return null
+  const c = castMember(key.split(':')[1])
+  return {
+    kind: 'event',
+    title: `White Day with ${c.givenName}`,
+    text: `${c.givenName} remembers the Valentine's chocolate and gives ${run.child.givenName} a small gift in return, wrapped with great care.`,
+    choices: [{ text: 'Thank them', effects: { mood: 1 }, romance: R.momentGain }],
+    castId: c.id,
+  }
+}
+
+/** How many storyline steps of a candidate have been seen. */
+export function storyProgress(run: Run, c: CastMember): number {
+  const seen = run.romanceSeen ?? []
+  return c.story.filter((s) => seen.includes(`${c.id}-${s.at}`)).length
+}
+
 /** The next unseen storyline step a candidate has reached, if any. */
 export function nextStoryStep(run: Run, c: CastMember) {
   const seen = run.romanceSeen ?? []
@@ -90,6 +129,8 @@ export function queueRomance(run: Run, rng: Rng): Run {
     return { ...run, romanceSeen: [...seen, 'intro'], pending: [...run.pending, introStep(run)] }
   }
   const pending: Pending[] = []
+  const whiteDay = whiteDayStep(run)
+  if (whiteDay) pending.push(whiteDay)
   let newSeen = seen
   for (const c of CAST) {
     const step = nextStoryStep(run, c)

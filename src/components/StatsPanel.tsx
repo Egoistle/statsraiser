@@ -1,9 +1,9 @@
 import { club, heirloom, incomeClass, trait } from '../game/data'
 import { heirloomEffect } from '../game/heirlooms'
-import { CAST, romanceStage, romanceWith } from '../game/romance'
+import { CAST, canDate, castName, romanceWith, storyProgress } from '../game/romance'
 import { allowance } from '../game/school'
-import { STAT_GROUPS, PASSION_LABELS, STAT_MAX } from '../game/stats'
-import type { Run } from '../game/types'
+import { STAT_GROUPS, PASSION_LABELS, STAT_MAX, statLabel } from '../game/stats'
+import type { Run, StatId } from '../game/types'
 
 /** Shows the child's stats, caps and meters. */
 export function StatsPanel({ run }: { run: Run }) {
@@ -78,13 +78,13 @@ export function StatsPanel({ run }: { run: Run }) {
         </tbody>
       </table>
 
-      {romanceStage(run) && CAST.some((c) => romanceWith(run, c.id) > 0) && (
+      {canDate(run) && (
         <>
           <h3>Romance</h3>
           <table>
             <tbody>
-              {CAST.filter((c) => romanceWith(run, c.id) > 0).map((c) => (
-                <tr key={c.id} title={c.intro}>
+              {CAST.map((c) => (
+                <tr key={c.id}>
                   <td>{c.givenName}</td>
                   <td className="num">{Math.floor(romanceWith(run, c.id))}</td>
                   <td className="bar">
@@ -94,6 +94,28 @@ export function StatsPanel({ run }: { run: Run }) {
               ))}
             </tbody>
           </table>
+          {CAST.map((c) => {
+            const seen = storyProgress(run, c)
+            const next = c.story[seen]
+            return (
+              <details key={c.id} className="small blurb">
+                <summary>About {c.givenName}</summary>
+                <p>
+                  <strong>{castName(c)}</strong> ({c.personality.toLowerCase()}
+                  {c.club ? `, ${club(c.club).name} club` : ', no club'})
+                </p>
+                <p>{c.intro}</p>
+                <p className="muted">
+                  Strengths: {Object.entries(c.strengths).map(([id, v]) => `${statLabel(id as StatId)} ${v}`).join(', ')}
+                  {c.trait && <>. Trait: {trait(c.trait).name}</>}
+                </p>
+                <p className="muted">
+                  Story {seen} of {c.story.length}
+                  {next ? `. Next at Romance ${next.at}.` : '. Complete.'}
+                </p>
+              </details>
+            )
+          })}
         </>
       )}
 

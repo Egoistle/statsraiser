@@ -130,8 +130,6 @@
     }
   ],
   "moments": [
-    { "month": 2, "title": "Valentine's Day", "text": "{name} gives {partner} homemade chocolate. {partner} goes red to the ears." },
-    { "month": 3, "title": "White Day", "text": "{partner} gives {name} a small gift in return, wrapped with great care." },
     { "month": 8, "title": "Summer festival date", "text": "{name} and {partner} watch the fireworks together in yukata." },
     { "title": "Walk home", "text": "{partner} waits at the school gate so the two of them can walk home together." },
     { "title": "Sharing an umbrella", "text": "A sudden rain. {partner} has an umbrella, and only one." },

@@ -114,8 +114,12 @@ export interface EarlyActivity {
 export interface EventChoice {
   text: string
   effects: Effects
-  /** Romance gained with the event's romance candidate. */
+  /** Romance gained with the event's romance candidate (or this choice's castId). */
   romance?: number
+  /** The romance candidate this choice is about, if not the event's. */
+  castId?: string
+  /** Valentine's chocolate: the candidate answers on White Day. */
+  whiteDay?: boolean
 }
 
 /** A small random event between turns. With choices the player picks one. */

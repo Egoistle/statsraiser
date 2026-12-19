@@ -64,3 +64,5 @@ tr.muted td { color: #999; }
 .tree { margin-top: 1.5rem; }
 button.small { font-size: 0.8rem; padding: 0.1rem 0.4rem; }
 .dev { border-style: dashed; border-color: #c9a227; }
+.blurb { margin: 0.25rem 0; }
+.blurb p { margin: 0.25rem 0; }
