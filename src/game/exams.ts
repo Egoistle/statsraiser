@@ -1,6 +1,6 @@
 // Tests and entrance exams (see "Stats" and "Japanese school calendar" in the design doc).
 // score = min(100, 100 × stat / difficulty + 5 × mood + roll(-8, 8)) + minigame bonus
-import { BALANCE } from './data'
+import { BALANCE, heirloom } from './data'
 import { applyEffects, clamp, hasTrait, round1, scarStrength, type Rng } from './rules'
 import { statLabel } from './stats'
 import type { ExamResult, HighSchoolTier, Pending, Run, Stage, StatId } from './types'
@@ -21,7 +21,8 @@ export function examDifficulty(stage: Stage, year: number, entrance: boolean): n
 function examModifier(run: Run): number {
   const anxiety = scarStrength(run, 'testAnxiety')
   const penalty = anxiety === 1 ? 5 : anxiety > 0 ? 2 : 0
-  return (hasTrait(run, 'coolHead') ? 3 : 0) - penalty
+  const charms = run.heirlooms.reduce((sum, id) => sum + (heirloom(id).exam ?? 0), 0)
+  return (hasTrait(run, 'coolHead') ? 3 : 0) + charms - penalty
 }
 
 /** Score for one subject, 0 to 100. */
@@ -107,7 +108,7 @@ function applyRankEffects(run: Run, rank: number): Run {
 
 /** Build the exam step for a calendar exam. */
 export function makeExam(run: Run, name: string, id: string, subjects: StatId[]): ExamPending {
-  const entrance = id === 'entranceExams' ? 'highSchool' : id === 'commonTest' ? 'commonTest' : null
+  const entrance = id === 'entranceExams' ? 'highSchool' : id.startsWith('commonTest') ? 'commonTest' : null
   return {
     kind: 'exam',
     name,

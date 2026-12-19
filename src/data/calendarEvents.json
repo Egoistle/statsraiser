@@ -29,8 +29,10 @@
   { "id": "schoolTrip", "name": "School trip to Kyoto", "month": 11, "stages": ["middle", "high"], "years": [2], "kind": "trip", "effects": { "social": 1.5, "stress": -10, "popularity": 3 }, "choices": [] },
   { "id": "final2", "name": "2nd-term final exams", "month": 12, "stages": ["middle", "high"], "kind": "exam", "choices": [] },
   { "id": "termTest2", "name": "2nd-term test", "month": 12, "stages": ["elementary"], "kind": "exam", "choices": [] },
-  { "id": "newYear", "name": "New Year's shrine visit", "month": 1, "stages": ["elementary", "middle", "high"], "kind": "ceremony", "effects": { "mood": 1, "money": 5000 }, "choices": [] },
+  { "id": "newYear", "name": "New Year's shrine visit", "month": 1, "stages": ["elementary", "middle", "high", "ronin"], "kind": "ceremony", "effects": { "mood": 1, "money": 5000 }, "choices": [] },
   { "id": "commonTest", "name": "University Entrance Common Test", "month": 1, "stages": ["high"], "years": [3], "kind": "exam", "choices": [] },
+  { "id": "commonTestRonin", "name": "University Entrance Common Test (retake)", "month": 1, "stages": ["ronin"], "kind": "exam", "choices": [] },
+  { "id": "yobikoMock", "name": "Yobiko mock exam", "month": 10, "stages": ["ronin"], "kind": "exam", "choices": [] },
   { "id": "entranceExams", "name": "High school entrance exam", "month": 2, "stages": ["middle"], "years": [3], "kind": "exam", "choices": [] },
   { "id": "valentine", "name": "Valentine's Day", "month": 2, "stages": ["middle", "high"], "kind": "festival", "choices": [
     { "text": "Hand out chocolates to friends", "effects": { "charm": 0.5, "popularity": 3, "money": -1000 } },
