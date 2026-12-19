@@ -1,9 +1,10 @@
 // The marriage picker (see "Social systems" in the design doc).
-// Romance candidates come with the friends and romance update; for now the
-// picker shows a few random NPCs. One proposal: a no means the parents
-// arrange a marriage (omiai), so the family line always continues.
+// The picker shows every romance candidate the child has Romance with, plus a
+// few random NPCs. One proposal: a no means the parents arrange a marriage
+// (omiai), so the family line always continues.
 import { NAMES, TRAITS, UNIVERSITY_TIERS } from './data'
 import { clamp, pick, type Rng } from './rules'
+import { CAST, romancePartners } from './romance'
 import { STAT_IDS, STAT_MAX, makeStats } from './stats'
 import type { Ending, Gender, LookingFor, Partner, Run, StatId } from './types'
 
@@ -54,15 +55,21 @@ export function arrangedPartner(rng: Rng, familyName = ''): Partner {
   return { name, gender, caps, lookingFor: null, trait: null, arranged: true }
 }
 
-/** Random NPCs with different names, none sharing the child's family name. */
+/**
+ * Romance candidates first (highest Romance first), then random NPCs with
+ * different names, none sharing the child's family name or a cast name.
+ */
 export function makeCandidates(run: Run, rng: Rng): Partner[] {
+  const romance = romancePartners(run)
+  const castNames = CAST.map((c) => c.givenName)
   const out: Partner[] = []
   for (let tries = 0; out.length < CANDIDATE_COUNT && tries < 50; tries++) {
     const p = randomPartner(rng)
-    const clash = p.name.endsWith(` ${run.child.familyName}`) || out.some((o) => o.name === p.name)
+    const clash =
+      p.name.endsWith(` ${run.child.familyName}`) || out.some((o) => o.name === p.name) || castNames.includes(p.name.split(' ')[0])
     if (!clash || tries >= 40) out.push(p)
   }
-  return out
+  return [...romance, ...out]
 }
 
 /** A partner's three best Talent caps, to show on their card. */
@@ -92,12 +99,15 @@ function lookingForShare(run: Run, e: Ending, lf: LookingFor): number {
 }
 
 /**
- * Chance an NPC says yes (design doc): half Charm, half career, with the
- * Looking for stat counted double. Partners with better Talent caps are pickier.
+ * Chance of a yes (design doc). Romance candidates: their Romance. Random NPCs:
+ * half Charm, half career, with the Looking for stat counted double, and
+ * partners with better Talent caps are pickier.
  */
 export function proposalChance(run: Run, p: Partner): number {
   const e = run.ending
   if (!e) return 0
+  // Romance candidates: Romance is the % chance of a yes.
+  if (p.castId) return clamp((p.romance ?? 0) / 100, 0, 1)
   const charm = run.stats.charm / STAT_MAX
   const career = (clamp(e.income / UNIVERSITY_TIERS.S.income, 0, 1) + (e.tier ? TIER_SHARE[e.tier] : 0)) / 2
   const lf = p.lookingFor ? lookingForShare(run, e, p.lookingFor) : 0.5

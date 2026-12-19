@@ -17,6 +17,7 @@ import { ACTIVITIES, BALANCE, CALENDAR_EVENTS, RANDOM_EVENTS, TRAITS, activity, 
 import { describeChanges, describeEffects } from './changes'
 import { makeExam, yearAverage } from './exams'
 import { findHeirloom } from './heirlooms'
+import { CAST, addRomance, canDate, dateGain, queueRomance, romanceWith } from './romance'
 import minigameData from '../data/minigames.json'
 import {
   applyEffects,
@@ -155,6 +156,8 @@ export interface SlotOption {
   label: string
   activity: Activity
   subject?: StatId
+  /** Dates: the romance candidate. */
+  castId?: string
 }
 
 /** Is this activity open to the child right now (stage, club, parents, burnout)? */
@@ -162,6 +165,7 @@ export function activityOpen(run: Run, a: Activity): boolean {
   if (a.stages && !a.stages.includes(run.stage)) return false
   if (a.afterBurnout && run.burnouts === 0) return false
   if (a.id === 'club') return run.club !== null && clubsOpen(run)
+  if (a.id === 'date') return canDate(run)
   if (a.paidBy === 'parents') return run.parentPaid.includes(a.id)
   return true
 }
@@ -175,6 +179,8 @@ export function slotOptions(run: Run, slot: SlotId): SlotOption[] {
     if (!slots.includes(slot)) continue
     if (a.subjectGain) {
       for (const s of subjectsFor(run.stage)) out.push({ value: `${a.id}:${s}`, label: `${a.name}: ${statLabel(s)}`, activity: a, subject: s })
+    } else if (a.id === 'date') {
+      for (const c of CAST) out.push({ value: `date:${c.id}`, label: `Date: ${c.givenName} (Romance ${Math.floor(romanceWith(run, c.id))})`, activity: a, castId: c.id })
     } else {
       const label = a.id === 'club' && run.club ? `${club(run.club).name} club` : a.name
       out.push({ value: a.id, label, activity: a })
@@ -183,10 +189,11 @@ export function slotOptions(run: Run, slot: SlotId): SlotOption[] {
   return out
 }
 
-export function parseSlot(value: string | null): { id: string; subject?: StatId } {
+export function parseSlot(value: string | null): { id: string; subject?: StatId; castId?: string } {
   if (!value) return { id: 'rest' }
-  const [id, subject] = value.split(':')
-  return { id, subject: subject as StatId | undefined }
+  const [id, extra] = value.split(':')
+  if (id === 'date') return { id, castId: extra }
+  return { id, subject: extra as StatId | undefined }
 }
 
 /** Energy an activity costs after the Stamina discount (up to 40% off at the Talent cap). */
@@ -258,7 +265,7 @@ function activityStats(run: Run, a: Activity, subject?: StatId): StatId[] {
 
 function lovesActivity(run: Run, a: Activity, subject?: StatId): boolean {
   if (!run.passion) return false
-  if (run.passion === 'friends') return a.id === 'hangOut'
+  if (run.passion === 'friends') return a.id === 'hangOut' || a.id === 'date'
   if (a.id === 'rest' || a.id === 'helpAtHome') return false
   const loved = PASSION_STATS[run.passion]
   return activityStats(run, a, subject).some((s) => loved.includes(s))
@@ -321,9 +328,10 @@ function newTally(): TurnTally {
 
 /** Play one slot. */
 function playSlot(run: Run, value: string | null, tally: TurnTally, forceRest: boolean, rng: Rng): Run {
-  let { id, subject } = parseSlot(value)
+  let { id, subject, castId } = parseSlot(value)
   let a = activity(id)
   if (forceRest || !activityOpen(run, a)) a = activity('rest')
+  if (a.id === 'date' && !CAST.some((c) => c.id === castId)) a = activity('rest')
   if (childCost(run, a) > run.meters.money) a = activity('rest')
 
   const isStudy = a.id === 'selfStudy' || a.id === 'juku'
@@ -362,10 +370,15 @@ function playSlot(run: Run, value: string | null, tally: TurnTally, forceRest: b
     stress *= BALANCE.summer.rechargeRelief
     tally.recharge = true
   }
-  if (a.id === 'hangOut' && hasTrait(run, 'sociable')) stress *= 1.2
+  if ((a.id === 'hangOut' || a.id === 'date') && hasTrait(run, 'sociable')) stress *= 1.2
   effects.stress = stress
 
   next = applyEffects(next, effects, mult)
+  // Romance: dates, and club time with a candidate in the same club.
+  if (a.id === 'date' && castId) next = addRomance(next, castId, dateGain(run) * (summer ? BALANCE.summer.friendGain : 1))
+  if (a.id === 'club' && run.club && canDate(run)) {
+    for (const c of CAST) if (c.club === run.club) next = addRomance(next, c.id, BALANCE.romance.clubGain)
+  }
   if (isStudy) tally.studySlots += 1
   const studiedSubject = subject ?? (a.id === 'reading' ? 'japanese' : undefined)
   if (studiedSubject) tally.studied[studiedSubject] = (tally.studied[studiedSubject] ?? 0) + 1
@@ -420,6 +433,7 @@ function queueAfterTurn(run: Run, rng: Rng): Run {
     next = fireEvent(next, 'Something happens', e.text, e.effects, e.choices)
   }
 
+  next = queueRomance(next, rng)
   next = { ...next, pending: [...next.pending, ...exams] }
 
   if (isYearEnd(run)) {
@@ -580,6 +594,7 @@ export function upcomingEvents(run: Run, turns = 4): { label: string; events: Ca
 export function activitySummary(run: Run, a: Activity): string {
   const parts: string[] = []
   if (a.subjectGain) parts.push(`+${a.subjectGain} to the subject you pick`)
+  if (a.id === 'date') parts.push(`+${round1(dateGain(run))} Romance with who you pick`)
   const effects: Effects = { ...a.effects }
   if (a.id === 'club' && run.club) Object.assign(effects, club(run.club).effects)
   parts.push(...describeEffects(effects))
@@ -644,7 +659,8 @@ export function chooseEvent(run: Run, index: number): Run {
   if (!step || step.kind !== 'event') throw new Error('No event waiting')
   const choice = step.choices[index]
   const before = { ...run, pending: run.pending.slice(1) }
-  const next = applyEffects(before, choice.effects)
+  let next = applyEffects(before, choice.effects)
+  if (choice.romance && step.castId) next = addRomance(next, step.castId, choice.romance)
   const changes = describeChanges(before, next)
   return { ...next, log: [...next.log, `${step.title}: ${choice.text}.${changes.length ? ` (${changes.join(', ')})` : ''}`] }
 }

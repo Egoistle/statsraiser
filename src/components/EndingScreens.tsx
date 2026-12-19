@@ -4,6 +4,7 @@ import { HIGH_SCHOOL_TIER_NAMES } from '../game/exams'
 import { RARITY_LABELS, canStore, heirloomEffect, heirloomPicks } from '../game/heirlooms'
 import { autoHeirlooms, pickableHeirlooms, picksCost, passOn, reputationEarned, runScore, toFamilyStep } from '../game/inheritance'
 import { LOOKING_FOR, adopts, proposalChance, propose, strengths } from '../game/marriage'
+import { castMember } from '../game/romance'
 import { statLabel } from '../game/stats'
 import type { Family, Partner, Run } from '../game/types'
 import {
@@ -253,6 +254,11 @@ function PartnerCard({ p, chance }: { p: Partner; chance?: number }) {
   return (
     <div className="partner">
       <strong>{p.name}</strong> <span className="muted">({p.gender === 'girl' ? 'woman' : 'man'})</span>
+      {p.castId && (
+        <div className="small">
+          {castMember(p.castId).personality}, from high school · Romance {p.romance ?? 0}
+        </div>
+      )}
       {p.lookingFor && (
         <div className="small">
           Looking for: {LOOKING_FOR[p.lookingFor].name} (cares about {LOOKING_FOR[p.lookingFor].weighs})
@@ -301,7 +307,8 @@ function MarriageScreen({ run, onChange }: { run: Run; onChange: (r: Run) => voi
       <h1>Marriage</h1>
       <p>
         {name} can propose to one person. If they say no, {name}'s parents arrange a marriage (omiai), so the family line always
-        continues. Partners with high Talent caps pass more on to the next child, but they are pickier. Same-sex couples adopt.
+        continues. Someone from high school says yes with a chance equal to their Romance. Other partners with high Talent caps pass
+        more on to the next child, but they are pickier. Same-sex couples adopt.
       </p>
       <div className="partners">
         {e.candidates.map((p, i) => (

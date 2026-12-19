@@ -1,6 +1,7 @@
 // Dev tools: skip ahead in a run with randomized stats, to test later parts quickly.
 // Turn the whole panel off by setting DEV_TOOLS to false before release.
 import { CLUBS } from './data'
+import { CAST } from './romance'
 import { examDifficulty, examScore, highSchoolTier } from './exams'
 import { PASSION_IDS, STAT_IDS, SUBJECTS } from './stats'
 import { EARLY_YEARS, pick, round1, topPassions, type Rng } from './rules'
@@ -82,6 +83,11 @@ export function skipTo(run: Run, target: SkipTarget, rng: Rng): Run {
       next.awards = [...next.awards, c.stat]
     }
     next.peakStress = Math.max(next.peakStress, Math.round(20 + rng() * 70))
+    // Random Romance with one or two candidates, so the marriage picker has someone from high school.
+    const romance = { ...(next.romance ?? {}) }
+    for (const c of CAST) if (rng() < 0.5) romance[c.id] = Math.max(romance[c.id] ?? 0, Math.round(10 + rng() * 85))
+    next.romance = romance
+    next.romanceSeen = [...new Set([...(next.romanceSeen ?? []), 'intro'])]
     next = { ...next, stage: 'graduated', year: 3, month: 3, half: 0, age: 18, club: null, parentPaid: [] }
   }
   next.log.push(`[Dev] Skipped to: ${SKIP_LABELS[target]}.`)

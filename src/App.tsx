@@ -22,7 +22,7 @@ function loadRun(): Run | null {
     const raw = localStorage.getItem(SAVE_KEY)
     if (!raw) return null
     // Saves from before generations were built lack the newer fields.
-    const defaults = { generation: 1, parents: '', adopted: false, heirlooms: [], awards: [], peakStress: 0 }
+    const defaults = { generation: 1, parents: '', adopted: false, heirlooms: [], awards: [], peakStress: 0, romance: {}, romanceSeen: [] }
     return { ...defaults, ...(JSON.parse(raw) as Run) }
   } catch {
     return null

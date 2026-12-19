@@ -242,6 +242,8 @@ export function newRun(
     heirlooms: [...inherit.heirlooms],
     awards: [],
     peakStress: 0,
+    romance: {},
+    romanceSeen: [],
   }
 }
 

@@ -1,5 +1,6 @@
 import { club, heirloom, incomeClass, trait } from '../game/data'
 import { heirloomEffect } from '../game/heirlooms'
+import { CAST, romanceStage, romanceWith } from '../game/romance'
 import { allowance } from '../game/school'
 import { STAT_GROUPS, PASSION_LABELS, STAT_MAX } from '../game/stats'
 import type { Run } from '../game/types'
@@ -76,6 +77,25 @@ export function StatsPanel({ run }: { run: Run }) {
           </tr>
         </tbody>
       </table>
+
+      {romanceStage(run) && CAST.some((c) => romanceWith(run, c.id) > 0) && (
+        <>
+          <h3>Romance</h3>
+          <table>
+            <tbody>
+              {CAST.filter((c) => romanceWith(run, c.id) > 0).map((c) => (
+                <tr key={c.id} title={c.intro}>
+                  <td>{c.givenName}</td>
+                  <td className="num">{Math.floor(romanceWith(run, c.id))}</td>
+                  <td className="bar">
+                    <meter min={0} max={100} value={romanceWith(run, c.id)} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
 
       {(run.club || run.parentPaid.includes('juku')) && (
         <p className="muted">
