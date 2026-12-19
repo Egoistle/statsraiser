@@ -1,0 +1,139 @@
+{
+  "cast": [
+    {
+      "id": "kotone",
+      "givenName": "Kotone",
+      "familyName": "Morikawa",
+      "gender": "girl",
+      "personality": "Caring",
+      "intro": "Kotone Morikawa plays keyboard in the light music club. She is kind to everyone but blushes whenever someone praises her playing.",
+      "club": "lightMusic",
+      "strengths": { "arts": 95, "creativity": 92, "etiquette": 90 },
+      "trait": "artistic",
+      "story": [
+        { "at": 20, "title": "Kotone: the empty music room", "text": "You find Kotone practicing alone after everyone has left. She stops the moment she sees you. \"I only play well when nobody is listening,\" she admits.", "choices": [
+          { "text": "Ask her to keep playing, just for you", "romance": 6, "effects": { "stress": -5 } },
+          { "text": "Leave her to practice in peace", "romance": 2, "effects": { "arts": 0.5 } }
+        ] },
+        { "at": 40, "title": "Kotone: a song of her own", "text": "Kotone shows you a notebook full of songs she has written but never shown anyone. \"They're silly,\" she says, not letting go of it.", "choices": [
+          { "text": "Read one and tell her what you love about it", "romance": 6, "effects": { "creativity": 0.5 } },
+          { "text": "Tell her she should show the club", "romance": 3, "effects": { "charm": 0.5 } }
+        ] },
+        { "at": 60, "title": "Kotone: stage fright", "text": "The club asks Kotone to sing one of her songs at the next live. She almost says no, then looks at you.", "choices": [
+          { "text": "Promise to be in the front row", "romance": 6, "effects": { "mood": 1 } },
+          { "text": "Help her rehearse every day that week", "romance": 5, "effects": { "arts": 0.5, "energy": -2 } }
+        ] },
+        { "at": 80, "title": "Kotone: the live", "text": "Kotone's hands shake through the first verse. By the chorus she is smiling at the crowd. Afterwards she runs straight to you. \"I did it. I really did it.\"", "choices": [
+          { "text": "Hug her", "romance": 6, "effects": { "stress": -8 } },
+          { "text": "Tell her the crowd loved it", "romance": 4, "effects": { "charm": 0.5 } }
+        ] },
+        { "at": 90, "title": "Kotone: a song for you", "text": "Kotone hands you a new song sheet. The title is your name. \"I wanted to write something I'd be brave enough to sing to you,\" she says, and does.", "choices": [
+          { "text": "Tell her how you feel", "romance": 8, "effects": { "mood": 2 } }
+        ] }
+      ]
+    },
+    {
+      "id": "shun",
+      "givenName": "Shun",
+      "familyName": "Aizawa",
+      "gender": "boy",
+      "personality": "Timid",
+      "intro": "Shun Aizawa sits by the window with a history book and never raises his hand, though he always knows the answer.",
+      "club": null,
+      "strengths": { "japanese": 95, "social": 93 },
+      "trait": "bookworm",
+      "story": [
+        { "at": 20, "title": "Shun: the library corner", "text": "Shun is hiding in the back of the library at lunch again. When you sit down, he apologizes for taking up the table.", "choices": [
+          { "text": "Ask what he's reading", "romance": 6, "effects": { "social": 0.5 } },
+          { "text": "Quietly study next to him", "romance": 3, "effects": { "japanese": 0.5 } }
+        ] },
+        { "at": 40, "title": "Shun: \"Sorry\"", "text": "Shun says sorry for the fourth time in one conversation. You notice he does it even when nothing is his fault.", "choices": [
+          { "text": "Gently tell him he doesn't need to apologize to you", "romance": 6, "effects": {} },
+          { "text": "Make a game of it: one sorry, one compliment", "romance": 5, "effects": { "charm": 0.5 } }
+        ] },
+        { "at": 60, "title": "Shun: the essay", "text": "Shun's essay on the Edo period wins a school prize, but he begs the teacher not to read his name out. \"I'm not the kind of person who wins things.\"", "choices": [
+          { "text": "Tell him he is exactly that kind of person", "romance": 6, "effects": { "mood": 1 } },
+          { "text": "Celebrate with him quietly, away from everyone", "romance": 5, "effects": { "stress": -5 } }
+        ] },
+        { "at": 80, "title": "Shun: speaking up", "text": "In class, Shun raises his hand for the first time all year and answers in front of everyone. He looks over at you as he sits back down.", "choices": [
+          { "text": "Give him a thumbs up", "romance": 6, "effects": { "stress": -5 } },
+          { "text": "Walk home with him and talk about it", "romance": 5, "effects": { "japanese": 0.5 } }
+        ] },
+        { "at": 90, "title": "Shun: as he is", "text": "\"I used to think I had to become someone louder to be liked,\" Shun says. \"You never asked me to. I think I'm okay with being me now.\"", "choices": [
+          { "text": "Tell him you like him just as he is", "romance": 8, "effects": { "mood": 2 } }
+        ] }
+      ]
+    },
+    {
+      "id": "reina",
+      "givenName": "Reina",
+      "familyName": "Kurosaki",
+      "gender": "girl",
+      "personality": "Rude delinquent",
+      "intro": "Reina Kurosaki skips class, glares at anyone who looks at her, and runs faster than half the track team. Most students keep their distance.",
+      "club": null,
+      "strengths": { "english": 92, "stamina": 95, "sports": 93 },
+      "trait": "athletic",
+      "story": [
+        { "at": 20, "title": "Reina: the rooftop", "text": "You find Reina on the roof during lunch. \"What do you want?\" she snaps. She doesn't tell you to leave, though.", "choices": [
+          { "text": "Sit down and share your lunch", "romance": 6, "effects": { "stress": -5 } },
+          { "text": "Snap back at her", "romance": 4, "effects": { "willpower": 0.5 } }
+        ] },
+        { "at": 40, "title": "Reina: English songs", "text": "Reina is mouthing along to an English song in her earphones. When she notices you, she shrugs. \"I learned English from music. Nobody bothered me when I had these in.\"", "choices": [
+          { "text": "Ask her to teach you a song", "romance": 6, "effects": { "english": 0.5 } },
+          { "text": "Ask who used to bother her", "romance": 4, "effects": {} }
+        ] },
+        { "at": 60, "title": "Reina: the old classmates", "text": "A group from Reina's middle school passes by and laughs at her. She goes stiff. Later she tells you: they bullied her for years, and acting tough was the only way she found to make it stop.", "choices": [
+          { "text": "Stay with her and listen", "romance": 7, "effects": { "stress": 3 } },
+          { "text": "Tell her it was never her fault", "romance": 6, "effects": {} }
+        ] },
+        { "at": 80, "title": "Reina: race you", "text": "Reina challenges you to a race along the river. She wins, of course, then laughs, a real laugh you have never heard from her before.", "choices": [
+          { "text": "Demand a rematch", "romance": 6, "effects": { "stamina": 0.5, "sports": 0.5 } },
+          { "text": "Tell her she should laugh more", "romance": 5, "effects": { "mood": 1 } }
+        ] },
+        { "at": 90, "title": "Reina: armor off", "text": "\"I don't have to act tough around you,\" Reina says, looking away. \"That's kind of scary. But I like it.\"", "choices": [
+          { "text": "Take her hand", "romance": 8, "effects": { "mood": 2 } }
+        ] }
+      ]
+    },
+    {
+      "id": "takeru",
+      "givenName": "Takeru",
+      "familyName": "Ichinose",
+      "gender": "boy",
+      "personality": "Diligent",
+      "intro": "Takeru Ichinose is top of the class, captain material in the kendo club, and polite to a fault. He is always the first to arrive and the last to leave.",
+      "club": "kendo",
+      "strengths": { "math": 94, "science": 93, "charm": 90 },
+      "trait": "diligent",
+      "story": [
+        { "at": 20, "title": "Takeru: before dawn", "text": "You spot Takeru practicing swings in the dojo before school. He has been there since five. \"My father says talent is just effort nobody saw,\" he says.", "choices": [
+          { "text": "Ask if he ever takes a day off", "romance": 6, "effects": {} },
+          { "text": "Join him for a few swings", "romance": 4, "effects": { "stamina": 0.5 } }
+        ] },
+        { "at": 40, "title": "Takeru: the second place", "text": "Takeru comes second on a mock exam and goes pale. \"My parents will want to know what went wrong.\" Second out of the whole year.", "choices": [
+          { "text": "Remind him second is amazing", "romance": 6, "effects": { "stress": -5 } },
+          { "text": "Offer to study together", "romance": 4, "effects": { "math": 0.5 } }
+        ] },
+        { "at": 60, "title": "Takeru: skipping cram school", "text": "You talk Takeru into skipping one evening of juku to go to the arcade. He is terrible at every game and can't stop laughing.", "choices": [
+          { "text": "Win him a prize from the claw machine", "romance": 6, "effects": { "money": -1000, "stress": -8 } },
+          { "text": "Let him beat you at one game", "romance": 5, "effects": { "stress": -6 } }
+        ] },
+        { "at": 80, "title": "Takeru: talking to his parents", "text": "Takeru tells his parents he will rest on Sundays from now on. They are not happy. He calls you afterwards, his voice shaking but proud.", "choices": [
+          { "text": "Tell him you're proud of him", "romance": 6, "effects": { "mood": 1 } },
+          { "text": "Plan your first lazy Sunday together", "romance": 6, "effects": { "stress": -5 } }
+        ] },
+        { "at": 90, "title": "Takeru: one free afternoon", "text": "On a quiet Sunday by the river, Takeru lies back in the grass. \"I used to think resting was falling behind. With you it just feels like living.\"", "choices": [
+          { "text": "Lie back next to him", "romance": 8, "effects": { "mood": 2 } }
+        ] }
+      ]
+    }
+  ],
+  "moments": [
+    { "month": 8, "title": "Summer festival date", "text": "{name} and {partner} watch the fireworks together in yukata." },
+    { "title": "Walk home", "text": "{partner} waits at the school gate so the two of them can walk home together." },
+    { "title": "Sharing an umbrella", "text": "A sudden rain. {partner} has an umbrella, and only one." },
+    { "title": "Study date", "text": "{name} and {partner} study together at a cafe and barely open their books." },
+    { "title": "Lunch on the roof", "text": "{partner} brings an extra bento, \"by accident\"." }
+  ]
+}

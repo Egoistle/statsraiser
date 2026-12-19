@@ -1,4 +1,5 @@
 // Turn stat and meter changes into short text such as "Math +1.2, Stress -10".
+import { CAST } from './romance'
 import { statLabel, STAT_IDS } from './stats'
 import type { Effects, Run, StatId } from './types'
 
@@ -42,5 +43,9 @@ export function describeChanges(before: Run, after: Run): string[] {
   }
   const favor = after.parentFavor - before.parentFavor
   if (Math.abs(favor) >= 0.5) out.push(fmt('favor', favor))
+  for (const c of CAST) {
+    const d = (after.romance?.[c.id] ?? 0) - (before.romance?.[c.id] ?? 0)
+    if (Math.abs(d) >= 0.5) out.push(`Romance with ${c.givenName} ${d > 0 ? '+' : '−'}${Math.round(Math.abs(d))}`)
+  }
   return out
 }

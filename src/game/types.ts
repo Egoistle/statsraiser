@@ -114,6 +114,12 @@ export interface EarlyActivity {
 export interface EventChoice {
   text: string
   effects: Effects
+  /** Romance gained with the event's romance candidate (or this choice's castId). */
+  romance?: number
+  /** The romance candidate this choice is about, if not the event's. */
+  castId?: string
+  /** Valentine's chocolate: the candidate answers on White Day. */
+  whiteDay?: boolean
 }
 
 /** A small random event between turns. With choices the player picks one. */
@@ -196,7 +202,8 @@ export interface ExamResult {
 
 /** Something waiting for the player after a turn resolves, shown one at a time. */
 export type Pending =
-  | { kind: 'event'; title: string; text: string; choices: EventChoice[] }
+  /** castId: the romance candidate a storyline or date event is about. */
+  | { kind: 'event'; title: string; text: string; choices: EventChoice[]; castId?: string }
   | { kind: 'clubEvent'; clubId: string; title: string; target: number; minigame?: 'timing' | 'rhythm' }
   | {
       kind: 'exam'
@@ -290,6 +297,10 @@ export interface Run {
   awards: StatId[]
   /** Highest Stress reached this run (for the run score). */
   peakStress: number
+  /** Romance (0 to 100) with each romance candidate, by cast id. From high school. */
+  romance: Record<string, number>
+  /** Storyline steps already shown, such as "kotone-40", plus "intro" once the cast is met. */
+  romanceSeen: string[]
   /** University, career and marriage steps after graduation. */
   ending?: Ending
 }
@@ -348,6 +359,39 @@ export interface Application {
   accepted: boolean
 }
 
+/** One step of a romance candidate's storyline, unlocked at a Romance value. */
+export interface StoryStep {
+  at: number
+  title: string
+  text: string
+  choices: EventChoice[]
+}
+
+/** A romance candidate: a fixed cast member who is the same in every run. */
+export interface CastMember {
+  id: string
+  givenName: string
+  familyName: string
+  gender: Gender
+  personality: string
+  intro: string
+  /** The club they are in. Club time with them raises Romance a little. */
+  club: string | null
+  /** Talent caps that stand out. The rest are average. */
+  strengths: Partial<Record<StatId, number>>
+  trait: string | null
+  story: StoryStep[]
+}
+
+/** A small date event for the candidate with the highest Romance. */
+export interface RomanceMoment {
+  /** Only in this month, if set. */
+  month?: number
+  title: string
+  /** {name} is the child, {partner} the candidate. */
+  text: string
+}
+
 /** What a marriage candidate cares about most (see "Social systems" in the design doc). */
 export type LookingFor = 'goldDigger' | 'vain' | 'intellectual' | 'homebody' | 'romantic'
 
@@ -361,6 +405,9 @@ export interface Partner {
   /** A good trait the partner may pass on. */
   trait: string | null
   arranged: boolean
+  /** Set for romance candidates: their cast id and the child's Romance with them. */
+  castId?: string
+  romance?: number
 }
 
 export interface Ending {

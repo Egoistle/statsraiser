@@ -86,7 +86,7 @@ function EventScreen({ run, step, onDone }: { run: Run; step: Extract<Pending, {
   return (
     <main className="card">
       <h1>{step.title}</h1>
-      {step.text && <p>{step.text}</p>}
+      {step.text && <p style={{ whiteSpace: 'pre-line' }}>{step.text}</p>}
       <div className="choices-col">
         {step.choices.map((c, i) => (
           <button

@@ -25,6 +25,7 @@
   "breakthroughChance": 0.03,
   "breakthroughGain": 10,
   "summer": { "cramGain": 1.5, "cramStress": 1.5, "rechargeRelief": 2, "memoryChance": 0.15, "friendGain": 2 },
+  "romance": { "dateGain": 1.5, "charmBonus": 0.5, "clubGain": 0.75, "momentChance": 0.3, "momentGain": 5, "momentMin": 10, "valentineGain": 8 },
   "randomEventChance": 0.4,
   "hardMonthStudySlots": 8,
   "roninStress": 3,
